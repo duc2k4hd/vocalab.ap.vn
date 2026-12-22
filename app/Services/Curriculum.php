@@ -6,8 +6,8 @@ final class Curriculum {
     public const VERSION=5;
     public static function build(bool $dry=false): array {
         $source=DictionaryRepository::active();$sets=require ROOT.'/database/seeds/foundation.php';
-        if($dry)return ['lessons'=>count($sets),'version'=>self::VERSION,'published_only_editorial'=>true,'remaining_senses'=>'ranked, unverified; not automatically published'];
-        return DB::transaction(function()use($source,$sets){$previous=null;$items=0;
+        if($dry)return ['lessons'=>count($sets),'version'=>self::VERSION,'published_only_editorial'=>true,'extensions'=>ExtensionCurriculum::build(true),'specialist'=>ExtensionCurriculum::build(true,'specialist'),'remaining_senses'=>'ranked, unverified; not automatically published'];
+        $foundation=DB::transaction(function()use($source,$sets){$previous=null;$items=0;
             foreach($sets as $i=>$set){
                 DB::run("INSERT IGNORE INTO lessons(slug,version,track,level,unit_number,position,title,objective,status,prerequisite_id,is_checkpoint) VALUES(?,?,'general','Foundation',?,?,?,?,'published',?,?)",[$set['slug'],self::VERSION,(int)floor($i/3)+1,$i+1,$set['title'],$set['objective'],$previous,(int)($set['checkpoint']??false)]);
                 $lesson=DB::one('SELECT * FROM lessons WHERE slug=? AND version=?',[$set['slug'],self::VERSION]);$position=0;
@@ -38,9 +38,10 @@ final class Curriculum {
                 }
                 $previous=$lesson['id'];
             }
-            DB::run("UPDATE lessons SET status='archived' WHERE track='general' AND version<?",[self::VERSION]);
+            foreach($sets as $set)DB::run("UPDATE lessons SET status='archived' WHERE slug=? AND version<?",[$set['slug'],self::VERSION]);
             return ['lessons'=>count($sets),'items'=>$items,'version'=>self::VERSION,'remaining'=>'Unverified senses remain searchable and ranked; excluded from published curriculum until review.'];
         });
+        $extensions=ExtensionCurriculum::build();$specialist=ExtensionCurriculum::build(false,'specialist');return $foundation+['extensions'=>$extensions,'specialist'=>$specialist,'topics'=>Topics::seed()];
     }
     private static function choices(string $correct,array $sets): array {
         $all=[];foreach($sets as $set)foreach($set['words'] as $word)if($word[1]!==$correct)$all[]=$word[1];$all=array_values(array_unique($all));
