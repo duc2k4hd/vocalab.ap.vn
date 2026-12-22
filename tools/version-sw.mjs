@@ -1,0 +1,1 @@
+import fs from'node:fs';import{createHash}from'node:crypto';const manifest=fs.readFileSync('assets/build/.vite/manifest.json');const hash=createHash('sha256').update(manifest).digest('hex').slice(0,12);let sw=fs.readFileSync('sw.js','utf8');sw=sw.replace(/const VERSION='[^']+';/,`const VERSION='vocalab-static-${hash}';`);fs.writeFileSync('sw.js',sw);

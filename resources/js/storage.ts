@@ -1,0 +1,2 @@
+export const safeLocal={getItem(key:string){try{return localStorage.getItem(key);}catch{return null;}},setItem(key:string,value:string){try{localStorage.setItem(key,value);}catch{}}};
+export const safeSession={getItem(key:string){try{return sessionStorage.getItem(key);}catch{return null;}},setItem(key:string,value:string){try{sessionStorage.setItem(key,value);}catch{}},removeItem(key:string){try{sessionStorage.removeItem(key);}catch{}},clear(){try{sessionStorage.clear();}catch{}}};

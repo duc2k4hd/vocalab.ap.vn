@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-22T14:22:24.602Z",
+  "base": "http://127.0.0.1:8082",
+  "method": "Cold browser context, SW blocked; all requested JS bodies recompressed individually with node gzip defaults. Actual content-encoding recorded per response.",
+  "results": [
+    {
+      "path": "/",
+      "assets": [
+        {
+          "url": "/assets/build/landing-CZoanMsw.js",
+          "status": 200,
+          "raw_bytes": 3593,
+          "gzip_bytes": 1607,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/style-CqaCy7WY.js",
+          "status": 200,
+          "raw_bytes": 26670,
+          "gzip_bytes": 10418,
+          "content_encoding": "gzip"
+        }
+      ],
+      "gzip_bytes": 12025,
+      "budget_bytes": 150000,
+      "pass": true
+    },
+    {
+      "path": "/app",
+      "assets": [
+        {
+          "url": "/assets/build/app-B5SgIYa0.js",
+          "status": 200,
+          "raw_bytes": 85760,
+          "gzip_bytes": 33644,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/style-CqaCy7WY.js",
+          "status": 200,
+          "raw_bytes": 26670,
+          "gzip_bytes": 10418,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/Today-cmtUTinJ.js",
+          "status": 200,
+          "raw_bytes": 4723,
+          "gzip_bytes": 2148,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/composables-DDPecWKI.js",
+          "status": 200,
+          "raw_bytes": 321,
+          "gzip_bytes": 251,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/Loading-BD4icaHx.js",
+          "status": 200,
+          "raw_bytes": 642,
+          "gzip_bytes": 455,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/ErrorState-CD8Sb5cN.js",
+          "status": 200,
+          "raw_bytes": 500,
+          "gzip_bytes": 373,
+          "content_encoding": "gzip"
+        },
+        {
+          "url": "/assets/build/tour-DezoLY3y.js",
+          "status": 200,
+          "raw_bytes": 1546,
+          "gzip_bytes": 964,
+          "content_encoding": "gzip"
+        }
+      ],
+      "gzip_bytes": 48253,
+      "budget_bytes": 200000,
+      "pass": true
+    }
+  ]
+}

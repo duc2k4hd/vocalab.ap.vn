@@ -1,0 +1,1 @@
+ALTER TABLE study_sessions ADD COLUMN mode VARCHAR(20) NOT NULL DEFAULT 'lesson';

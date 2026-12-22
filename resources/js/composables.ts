@@ -1,0 +1,2 @@
+import{ref,onMounted,onUnmounted}from'vue';
+export function useLoad(load:()=>Promise<unknown>){const busy=ref(false),error=ref('');let active=true;async function run(){busy.value=true;error.value='';try{await load();}catch(e){if(active&&(e as Error).name!=='AbortError')error.value=(e as Error).message;}finally{if(active)busy.value=false;}}onMounted(run);onUnmounted(()=>active=false);return{busy,error,run};}

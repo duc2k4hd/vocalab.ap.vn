@@ -1,0 +1,46 @@
+[
+    {
+        "case": "daily new-sense limit enforced atomically before attempt",
+        "status": "pass"
+    },
+    {
+        "case": "practice contains actual errors, resumes and never grants curriculum completion",
+        "status": "pass"
+    },
+    {
+        "case": "challenge bypass only allowed for checkpoints",
+        "status": "pass"
+    },
+    {
+        "case": "placement is server graded, resumable, idempotent and does not create mastery",
+        "status": "pass"
+    },
+    {
+        "case": "contact email verify is purpose bound, one-use and preserves Google email",
+        "status": "pass"
+    },
+    {
+        "case": "editor and support permissions exclude provider secrets",
+        "status": "pass"
+    },
+    {
+        "case": "editorial draft validates, publishes and preserves previous version",
+        "status": "pass"
+    },
+    {
+        "case": "fuzzy suggestions never bypass learned or level filters",
+        "status": "pass"
+    },
+    {
+        "case": "per-item case rules, contractions and editorial variants",
+        "status": "pass"
+    },
+    {
+        "case": "malformed preferences and cross-account notification return correct errors",
+        "status": "pass"
+    },
+    {
+        "case": "account deletion cascades notes and removes private avatar\/mail artifacts",
+        "status": "pass"
+    }
+]

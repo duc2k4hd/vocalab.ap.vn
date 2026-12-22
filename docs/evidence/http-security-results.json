@@ -1,0 +1,185 @@
+{
+  "time": "2026-12-22T14:22:24.954Z",
+  "results": [
+    {
+      "server": 8080,
+      "path": "/.env",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/.git/config",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/storage/",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/storage/private/test-session-learner.json",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/vendor/autoload.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/docs/dictionary_en_vi.db",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/app/Services/Auth.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/resources/js/main.ts",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/composer.json",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8080,
+      "path": "/assets/images/upload-canary.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/.env",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/.git/config",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/storage/",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/storage/private/test-session-learner.json",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/vendor/autoload.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/docs/dictionary_en_vi.db",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/app/Services/Auth.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/resources/js/main.ts",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/composer.json",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8081,
+      "path": "/assets/images/upload-canary.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/.env",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/.git/config",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/storage/",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/storage/private/test-session-learner.json",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/vendor/autoload.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/docs/dictionary_en_vi.db",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/app/Services/Auth.php",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/resources/js/main.ts",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/composer.json",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "server": 8082,
+      "path": "/assets/images/upload-canary.php",
+      "status": 403,
+      "pass": true
+    }
+  ]
+}

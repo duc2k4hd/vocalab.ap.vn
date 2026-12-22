@@ -1,0 +1,32 @@
+#!/usr/bin/env php
+<?php
+declare(strict_types=1);
+require dirname(__DIR__).'/bootstrap/app.php';
+use App\Repositories\DB;
+use App\Services\DictionaryImport;
+$command=$argv[1]??'help';
+try {
+ if($command==='key:generate'){echo Defuse\Crypto\Key::createNewRandomKey()->saveToAsciiSafeString(),PHP_EOL;exit;}
+ if($command==='db:create'){$d=new PDO('mysql:host='.env('DB_HOST').';port='.env('DB_PORT'),env('DB_USERNAME'),env('DB_PASSWORD'));$name=env('DB_DATABASE');if(!preg_match('/^[a-zA-Z0-9_]+$/',$name))throw new RuntimeException('Invalid database name');$d->exec('CREATE DATABASE IF NOT EXISTS `'.$name.'` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');echo "Database ready\n";exit;}
+ if($command==='migrate'){foreach(glob(ROOT.'/database/migrations/*.sql') as $f){$v=basename($f);try{$exists=DB::one('SELECT version FROM schema_migrations WHERE version=?',[$v]);}catch(PDOException){$exists=null;}if($exists)continue;DB::connection()->exec(file_get_contents($f));DB::run('INSERT INTO schema_migrations VALUES(?,UTC_TIMESTAMP())',[$v]);echo "Applied $v\n";}exit;}
+ $version=DictionaryImport::COMMIT;foreach($argv as $arg)if(str_starts_with($arg,'--version='))$version=substr($arg,10);
+ $import=new DictionaryImport($version);
+ $result=match($command){
+  'dictionary:download'=>$import->download(), 'dictionary:inspect'=>$import->inspect(),
+  'dictionary:import'=>$import->import(500,in_array('--one-batch',$argv,true)?1:0),
+  'dictionary:audit'=>$import->audit(), 'dictionary:activate'=>(function()use($import,$argv){$import->activate($argv[2]??DictionaryImport::COMMIT);return ['active'=>$argv[2]??DictionaryImport::COMMIT];})(),
+  'dictionary:pause','dictionary:resume','dictionary:cancel'=>(function()use($command,$version){$status=match($command){'dictionary:pause'=>'paused','dictionary:cancel'=>'canceled',default=>'staging'};DB::run('UPDATE dictionary_sources SET status=? WHERE id=?',[$status,$version]);return ['status'=>$status];})(),
+  'dictionary:diff'=>App\Services\DictionaryRepository::diff($argv[2]??DictionaryImport::COMMIT,$argv[3]??DictionaryImport::COMMIT),
+  'dictionary:export'=>App\Services\DictionaryExport::create(App\Services\DictionaryRepository::active()),
+  'vocabulary:classify','vocabulary:rank'=>in_array('--dry-run',$argv,true)?['senses'=>(int)DB::run('SELECT COUNT(*) FROM word_senses WHERE source_id=?',[$version])->fetchColumn(),'method'=>'heuristic','tokens'=>0,'cost'=>0]:$import->classify(),
+  'vocabulary:profile-import'=>App\Services\VocabularyProfile::import(),
+  'curriculum:build'=>App\Services\Curriculum::build(in_array('--dry-run',$argv,true)),
+  'user:grant'=>(function()use($argv){$email=$argv[2]??'';$role=$argv[3]??'admin';if(!in_array($role,['admin','editor','support','learner'],true))throw new RuntimeException('Invalid role');$u=DB::one('SELECT * FROM users WHERE (email=? OR google_sub=?) AND email_verified=1',[$email,$email]);if(!$u)throw new RuntimeException('Verified identity not found');DB::run('UPDATE users SET role=? WHERE id=?',[$role,$u['id']]);return ['user_id'=>$u['id'],'role'=>$role];})(),
+  'queue:work'=>App\Services\Operations::work(in_array('--once',$argv,true)),
+  'schedule:run'=>App\Services\Operations::schedule(),
+  'backup:create'=>App\Services\Backup::create(),
+  'backup:restore-test'=>App\Services\Backup::restoreTest($argv[2]??''),
+  default=>['commands'=>['db:create','migrate','key:generate','dictionary:download','dictionary:inspect','dictionary:import [--one-batch]','dictionary:audit','dictionary:diff [old] [new]','dictionary:activate [version]','dictionary:pause','dictionary:resume','dictionary:cancel','vocabulary:classify [--dry-run]','vocabulary:rank','curriculum:build [--dry-run]','user:grant <verified-email-or-sub> <role>','queue:work [--once]','schedule:run']]
+ };
+ echo json_encode($result,JSON_UNESCAPED_UNICODE|JSON_PRETTY_PRINT|JSON_THROW_ON_ERROR),PHP_EOL;
+}catch(Throwable $e){fwrite(STDERR,$e->getMessage().PHP_EOL);exit(1);}

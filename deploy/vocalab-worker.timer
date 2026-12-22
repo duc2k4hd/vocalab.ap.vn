@@ -1,0 +1,7 @@
+[Unit]
+Description=VocaLab worker poll
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=15s
+[Install]
+WantedBy=timers.target

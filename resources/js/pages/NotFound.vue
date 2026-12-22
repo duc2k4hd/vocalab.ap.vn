@@ -1,0 +1,1 @@
+<template><div class="empty"><p class="eyebrow">404</p><h1>Chưa có trang này.</h1><p>Kiểm tra đường dẫn hoặc quay về không gian học.</p><RouterLink class="button primary" to="/app">Về hôm nay →</RouterLink></div></template>

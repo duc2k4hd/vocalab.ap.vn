@@ -1,0 +1,26 @@
+[
+    {
+        "case": "checkpoint, pause\/resume and zero ID are preserved",
+        "status": "pass"
+    },
+    {
+        "case": "bad relation quarantined, examples and raw hashes reconcile",
+        "status": "pass"
+    },
+    {
+        "case": "case-distinct words, noun\/verb senses and heteronym IPA retained",
+        "status": "pass"
+    },
+    {
+        "case": "version update preserves override and old review identities; activation rolls back",
+        "status": "pass"
+    },
+    {
+        "case": "reimport after activation is idempotent and retains active status",
+        "status": "pass"
+    },
+    {
+        "case": "same classifier version ignores mutable kind and preserves approved results",
+        "status": "pass"
+    }
+]

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-22T14:21:04.190Z",
+  "base": "http://127.0.0.1:8082",
+  "results": [
+    {
+      "case": "public theme and SPA tolerate blocked browser storage",
+      "status": "pass"
+    },
+    {
+      "case": "maintenance preserves public site and admin recovery, blocks learner HTML and API",
+      "status": "pass"
+    },
+    {
+      "case": "curriculum editor UI saves validated real draft",
+      "status": "pass"
+    }
+  ]
+}

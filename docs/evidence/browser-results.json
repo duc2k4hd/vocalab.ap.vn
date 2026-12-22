@@ -1,0 +1,78 @@
+{
+  "time": "2026-12-22T14:19:46.046Z",
+  "environment": "Windows local PHP dev server; CLI-created test identities, not live Google",
+  "results": [
+    {
+      "case": "SSR landing, public routes and real 404",
+      "status": "pass"
+    },
+    {
+      "case": "root private files denied over real HTTP",
+      "status": "pass"
+    },
+    {
+      "case": "Google configuration redirect or honest missing state; invalid callback rejected",
+      "status": "pass"
+    },
+    {
+      "case": "landing interactive preview really grades",
+      "status": "pass"
+    },
+    {
+      "case": "onboarding draft seven steps survives reload",
+      "status": "pass"
+    },
+    {
+      "case": "lesson submit, feedback and F5 resume",
+      "status": "pass"
+    },
+    {
+      "case": "dictionary, word detail, escaped personal note and notebook",
+      "status": "pass"
+    },
+    {
+      "case": "review reveal then rating changes real due state",
+      "status": "pass"
+    },
+    {
+      "case": "CSRF, learner admin and session isolation",
+      "status": "pass"
+    },
+    {
+      "case": "settings persists dark mode and profile name",
+      "status": "pass"
+    },
+    {
+      "case": "microphone denied and unavailable provider remain honest",
+      "status": "pass"
+    },
+    {
+      "case": "admin true overview, settings and secret redaction",
+      "status": "pass"
+    },
+    {
+      "case": "responsive light/dark screenshots and no horizontal overflow",
+      "status": "pass"
+    },
+    {
+      "case": "WCAG scan landing and authenticated dashboard",
+      "status": "pass"
+    },
+    {
+      "case": "service worker never caches API/private responses and offline fallback",
+      "status": "pass"
+    },
+    {
+      "case": "no JavaScript runtime errors",
+      "status": "pass"
+    },
+    {
+      "case": "firefox responsive landing and authenticated deep link",
+      "status": "pass"
+    },
+    {
+      "case": "webkit responsive landing and authenticated deep link",
+      "status": "pass"
+    }
+  ]
+}

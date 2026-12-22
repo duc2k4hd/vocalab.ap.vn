@@ -1,0 +1,94 @@
+[
+    {
+        "case": "full source counts and relations balance",
+        "status": "pass"
+    },
+    {
+        "case": "import rerun produces no duplicate rows",
+        "status": "pass"
+    },
+    {
+        "case": "raw source preserved, Vietnamese and IPA intact",
+        "status": "pass"
+    },
+    {
+        "case": "word senses retain book\/bank\/lead\/read mappings",
+        "status": "pass"
+    },
+    {
+        "case": "unknown CEFR remains null and ranks are stable",
+        "status": "pass"
+    },
+    {
+        "case": "dictionary lookup never creates mastery",
+        "status": "pass"
+    },
+    {
+        "case": "SQL metacharacters stay data in search",
+        "status": "pass"
+    },
+    {
+        "case": "SM-2 first two intervals and lapse isolation",
+        "status": "pass"
+    },
+    {
+        "case": "timezones midnight UTC and DST",
+        "status": "pass"
+    },
+    {
+        "case": "grading normalizes punctuation, keeps accents and marks typo separately",
+        "status": "pass"
+    },
+    {
+        "case": "prerequisites enforced server side",
+        "status": "pass"
+    },
+    {
+        "case": "session payload does not expose accepted answer key",
+        "status": "pass"
+    },
+    {
+        "case": "answer commit, idempotent retry and ownership",
+        "status": "pass"
+    },
+    {
+        "case": "stale concurrent submission is a conflict",
+        "status": "pass"
+    },
+    {
+        "case": "lesson resume, completion once, prerequisites unlock",
+        "status": "pass"
+    },
+    {
+        "case": "review reveal required, duplicate idempotent, stale conflict, no IDOR",
+        "status": "pass"
+    },
+    {
+        "case": "profile does not get overwritten on next Google identity",
+        "status": "pass"
+    },
+    {
+        "case": "role and CSRF server protections",
+        "status": "pass"
+    },
+    {
+        "case": "AI allowlist rejects arbitrary URL and metadata",
+        "status": "pass"
+    },
+    {
+        "case": "secrets encrypt with established library, never plaintext",
+        "status": "pass"
+    },
+    {
+        "case": "welcome outbox unique and unsubscribe purpose works",
+        "status": "pass"
+    },
+    {
+        "case": "queue dry-run writes private artifact and does not claim sent",
+        "status": "pass"
+    },
+    {
+        "case": "activation rejects unknown\/incomplete source",
+        "status": "pass"
+    }
+]

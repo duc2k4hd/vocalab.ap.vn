@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-22T14:19:01.712Z",
+  "server": "Apache 8081, concurrent requests, same user with two session cookies",
+  "statuses": [
+    200,
+    409
+  ],
+  "replay_status": 200,
+  "early_status": 409,
+  "pass": true
+}

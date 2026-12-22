@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-22T14:19:54.416Z",
+  "note": "Synthetic Chromium microphone, not a physical phone test",
+  "results": [
+    {
+      "case": "guided sandbox requires real interaction and does not change progress",
+      "status": "pass"
+    },
+    {
+      "case": "sentence reorder UI submits actual server-graded answer",
+      "status": "pass"
+    },
+    {
+      "case": "changing saved note route preserves note and user ownership",
+      "status": "pass"
+    },
+    {
+      "case": "contact email verification queues without replacing Google identity",
+      "status": "pass"
+    },
+    {
+      "case": "native MediaRecorder with synthetic browser microphone uploads decodable audio and stops tracks",
+      "status": "pass"
+    },
+    {
+      "case": "recording route change releases microphone tracks",
+      "status": "pass"
+    }
+  ]
+}

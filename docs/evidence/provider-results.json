@@ -1,0 +1,70 @@
+[
+    {
+        "case": "9router adapter contract success",
+        "status": "pass"
+    },
+    {
+        "case": "9router adapter contract 401",
+        "status": "pass"
+    },
+    {
+        "case": "9router adapter contract 429",
+        "status": "pass"
+    },
+    {
+        "case": "9router adapter contract 500",
+        "status": "pass"
+    },
+    {
+        "case": "9router adapter contract bad-json",
+        "status": "pass"
+    },
+    {
+        "case": "9router adapter contract empty",
+        "status": "pass"
+    },
+    {
+        "case": "9router adapter contract timeout",
+        "status": "pass"
+    },
+    {
+        "case": "model list uses actual adapter path",
+        "status": "pass"
+    },
+    {
+        "case": "SSE contract stream-success",
+        "status": "pass"
+    },
+    {
+        "case": "SSE contract stream-cut",
+        "status": "pass"
+    },
+    {
+        "case": "SSE contract stream-bad",
+        "status": "pass"
+    },
+    {
+        "case": "invalid structured output rejected before publishing",
+        "status": "pass"
+    },
+    {
+        "case": "audio: real decoder accepts short sound and rejects silence\/overlong",
+        "status": "pass"
+    },
+    {
+        "case": "quota blocks before paid request",
+        "status": "pass"
+    },
+    {
+        "case": "live flag with null mail transport never claims sent",
+        "status": "pass"
+    },
+    {
+        "case": "regenerated audio cache renews expired metadata without sliding file lifetime",
+        "status": "pass"
+    },
+    {
+        "case": "completed practice suppresses queued reminder immediately before sending",
+        "status": "pass"
+    }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "vocalab/application",
+  "description": "Vietnamese English learning platform",
+  "type": "project",
+  "require": {
+    "php": "^8.3",
+    "ext-pdo": "*", "ext-intl": "*", "ext-mbstring": "*", "ext-curl": "*", "ext-openssl": "*",
+    "vlucas/phpdotenv": "^5.6", "guzzlehttp/guzzle": "^7.9",
+    "google/apiclient": "^2.18", "symfony/mailer": "^7.3", "symfony/process": "^7.4", "symfony/http-client": "^7.4",
+    "defuse/php-encryption": "^2.4"
+  },
+  "autoload": {"psr-4": {"App\\": "app/"}},
+  "config": {"sort-packages": true, "platform": {"php": "8.3.0"}}
+}

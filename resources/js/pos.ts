@@ -1,0 +1,1 @@
+export function posLabel(pos:string){return ({N:'danh từ',noun:'danh từ',V:'động từ',verb:'động từ',A:'tính từ',adj:'tính từ',adjective:'tính từ',D:'trạng từ',adv:'trạng từ',E:'giới từ',C:'liên từ',P:'đại từ',O:'thán từ',M:'số từ',S:'cụm từ',idiom:'thành ngữ',phrase:'cụm từ',name:'tên riêng',abbrev:'viết tắt'} as Record<string,string>)[pos]??pos;}

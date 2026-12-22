@@ -1,0 +1,74 @@
+{
+  "timestamp": "2026-12-22T14:22:16.455Z",
+  "base": "http://127.0.0.1:8081",
+  "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor           ",
+  "logical_cpus": 16,
+  "memory_gib": 31.16293716430664,
+  "dataset": {
+    "words": 106555,
+    "senses": 177683
+  },
+  "environment": "Local Windows Apache 2.4, 64 worker threads, MySQL 9.1, loopback network; not a small VPS or production capacity assertion",
+  "scenarios": [
+    {
+      "name": "lesson-read-first",
+      "requests": 50,
+      "concurrency": 50,
+      "p50_ms": 88.2421,
+      "p95_ms": 92.4219,
+      "max_ms": 114.45349999999999,
+      "failures": 0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "name": "lesson-read-warm",
+      "requests": 250,
+      "concurrency": 50,
+      "p50_ms": 40.54249999999999,
+      "p95_ms": 52.28800000000001,
+      "max_ms": 71.50810000000001,
+      "failures": 0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "name": "dictionary-prefix-first",
+      "requests": 50,
+      "concurrency": 50,
+      "p50_ms": 38.704499999999996,
+      "p95_ms": 40.45740000000001,
+      "max_ms": 40.66790000000003,
+      "failures": 0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "name": "dictionary-prefix-warm",
+      "requests": 250,
+      "concurrency": 50,
+      "p50_ms": 34.52479999999997,
+      "p95_ms": 46.20279999999997,
+      "max_ms": 50.34019999999998,
+      "failures": 0,
+      "statuses": [
+        200
+      ]
+    },
+    {
+      "name": "review-submit",
+      "requests": 50,
+      "concurrency": 50,
+      "p50_ms": 98.71690000000001,
+      "p95_ms": 110.35250000000008,
+      "max_ms": 110.72220000000004,
+      "failures": 0,
+      "statuses": [
+        200
+      ]
+    }
+  ]
+}

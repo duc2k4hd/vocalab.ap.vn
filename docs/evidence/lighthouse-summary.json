@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-22T14:22:24.547Z",
+  "environment": "Local Apache, simulated mobile throttling (Lighthouse defaults); no field INP",
+  "scores": {
+    "performance": 1,
+    "accessibility": 1,
+    "best-practices": 1,
+    "seo": 1
+  },
+  "LCP_ms": 901.268,
+  "CLS": 0.006214184530716363,
+  "TBT_ms": 0
+}

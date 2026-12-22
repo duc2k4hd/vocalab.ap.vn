@@ -1,0 +1,40 @@
+{
+    "timestamp": "2026-12-22T14:22:22+00:00",
+    "php": "8.5.10",
+    "mysql": "9.1.0",
+    "source_id": "68a5594836e6df8a3fab6eae5efda870ec8044f1",
+    "counts": {
+        "words": 106555,
+        "definitions": 160139,
+        "word_senses": 177683,
+        "pronunciations": 110506,
+        "sense_classifications": 177683
+    },
+    "classifications": [
+        {
+            "classification_method": "heuristic",
+            "review_status": "unverified",
+            "classifier_version": "internal-2",
+            "total": 153993,
+            "verified_cefr": "0"
+        },
+        {
+            "classification_method": "headword_pos_reference",
+            "review_status": "unverified",
+            "classifier_version": "internal-1",
+            "total": 23690,
+            "verified_cefr": "0"
+        }
+    ],
+    "curriculum": {
+        "lessons": 12,
+        "steps": 296,
+        "senses": 40,
+        "version": 5
+    },
+    "rank_coverage": {
+        "ranks": 177683,
+        "first_rank": 1,
+        "last_rank": 177683
+    }
+}

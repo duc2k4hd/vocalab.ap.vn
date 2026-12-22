@@ -1,0 +1,2 @@
+<script setup lang="ts">import {ref,onMounted,onUnmounted} from 'vue';defineProps<{label?:string}>();const visible=ref(false);let timer:ReturnType<typeof setTimeout>;onMounted(()=>timer=setTimeout(()=>visible.value=true,150));onUnmounted(()=>clearTimeout(timer));</script>
+<template><div class="loader" role="status" aria-live="polite" :aria-busy="true"><template v-if="visible"><img src="/assets/loaders/loading.svg" alt="" aria-hidden="true"><span class="spinner-static" aria-hidden="true">◌</span><span>{{label??'Đang tải…'}}</span></template></div></template>
