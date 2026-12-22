@@ -39,10 +39,14 @@ final class AI {
     }
     public static function reserve(int $user,string $purpose,array $c): string {
         $id=Learning::uuid();
+        // Khóa mức phiên (ngoài transaction) để request đặt chỗ song song chạy tuần tự và luôn thấy dữ liệu đã commit.
+        if((int)DB::run("SELECT GET_LOCK('vocalab_ai_reserve',10)")->fetchColumn()!==1)throw new HttpError(503,'AI đang bận. Vui lòng thử lại sau.');
+        try{
         DB::transaction(function()use($user,$purpose,$c,$id){
-            if(!DB::one('SELECT id FROM users WHERE id=?',[$user]))throw new HttpError(401,'Tài khoản không còn hoạt động.');
             DB::run("INSERT IGNORE INTO rate_limits(bucket,hits,expires_at) VALUES('ai-global',0,DATE_ADD(UTC_TIMESTAMP(),INTERVAL 1 MONTH))");
+            // Khóa trước mọi lần đọc nhất quán để snapshot REPEATABLE READ thấy request đã commit của tiến trình song song.
             DB::one("SELECT bucket FROM rate_limits WHERE bucket='ai-global' FOR UPDATE");
+            if(!DB::one('SELECT id FROM users WHERE id=?',[$user]))throw new HttpError(401,'Tài khoản không còn hoạt động.');
             $daily=(int)DB::run('SELECT COUNT(*) FROM ai_requests WHERE user_id=? AND created_at>=UTC_DATE()',[$user])->fetchColumn();
             $monthly=(int)DB::run("SELECT COUNT(*) FROM ai_requests WHERE created_at>=DATE_FORMAT(UTC_TIMESTAMP(),'%Y-%m-01')")->fetchColumn();
             $pending=(int)DB::run("SELECT COUNT(*) FROM ai_requests WHERE status='pending' AND created_at>DATE_SUB(UTC_TIMESTAMP(),INTERVAL 2 MINUTE)")->fetchColumn();
@@ -50,6 +54,7 @@ final class AI {
             if($pending>=max(1,(int)($c['concurrency']??2)))throw new HttpError(429,'AI đang xử lý đủ số lượt đồng thời. Vui lòng thử lại sau.');
             $quote=AIBudget::reserve($c);DB::run('INSERT INTO ai_requests(id,user_id,purpose,model,status,cost_reserved,price_snapshot,created_at) VALUES(?,?,?,?,?,?,?,UTC_TIMESTAMP())',[$id,$user,$purpose,$c['model'],'pending',$quote['cost_reserved'],$quote['price_snapshot']?json_encode_safe($quote['price_snapshot']):null]);
         });
+        }finally{DB::run("SELECT RELEASE_LOCK('vocalab_ai_reserve')")->fetchColumn();}
         return $id;
     }
 }
