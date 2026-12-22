@@ -1,1 +1,10 @@
-import fs from'node:fs';import{createHash}from'node:crypto';const manifest=fs.readFileSync('assets/build/.vite/manifest.json');const hash=createHash('sha256').update(manifest).digest('hex').slice(0,12);let sw=fs.readFileSync('sw.js','utf8');sw=sw.replace(/const VERSION='[^']+';/,`const VERSION='vocalab-static-${hash}';`);fs.writeFileSync('sw.js',sw);
+import fs from'node:fs';import{createHash}from'node:crypto';
+const bytes=fs.readFileSync('assets/build/.vite/manifest.json'),manifest=JSON.parse(bytes),hash=createHash('sha256').update(bytes).digest('hex').slice(0,12);
+const assets=new Set(['/offline.html','/assets/images/icon.svg','/assets/images/fonts.css']);const seen=new Set();
+function collect(key){if(seen.has(key))return;seen.add(key);const item=manifest[key];assets.add('/assets/build/'+item.file);for(const css of item.css??[])assets.add('/assets/build/'+css);for(const child of item.imports??[])collect(child);}
+collect('resources/js/offline.ts');
+for(const font of fs.readdirSync('assets/images/fonts'))if(font.endsWith('.woff2'))assets.add('/assets/images/fonts/'+font);
+let sw=fs.readFileSync('sw.js','utf8').replace(/const VERSION='[^']+';/,`const VERSION='vocalab-static-${hash}';`).replace(/const OFFLINE_ASSETS=\[[^;]*\];/,`const OFFLINE_ASSETS=${JSON.stringify([...assets])};`);fs.writeFileSync('sw.js',sw);
+const css=[...assets].filter(p=>p.endsWith('.css')).map(p=>`<link rel="stylesheet" href="${p}">`).join('');
+const title='VocaLab · Không gian offline';
+fs.writeFileSync('offline.html',`<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data:; object-src 'none'; base-uri 'self'"><title>${title}</title>${css}<script type="module" src="/assets/build/${manifest['resources/js/offline.ts'].file}"></script></head><body><div id="offline-app"><main class="offline-space"><h1>Mình kết nối lại nhé.</h1><p>Đang mở gói bài đã tải trên thiết bị. Google, AI và đánh giá phát âm cloud cần mạng. Nếu trình duyệt không chạy JavaScript, kết nối lại để học và đồng bộ.</p><a href="/app">Thử kết nối lại →</a></main></div></body></html>`);

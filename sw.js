@@ -1,6 +1,7 @@
-const VERSION='vocalab-static-4ac8d9cdbb6f';
-self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(['/offline.html','/assets/images/icon.svg']))));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==VERSION).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
+const VERSION='vocalab-static-95120462c16a';
+const OFFLINE_ASSETS=["/offline.html","/assets/images/icon.svg","/assets/images/fonts.css","/assets/build/offline-DYBbwvUJ.js","/assets/build/runtime-dom.esm-bundler-3JsXZqpo.js","/assets/build/style-Dbj0n9Fd.js","/assets/build/style-DJAsb1ug.css","/assets/build/offline-store-cLdxEfEl.js","/assets/build/offline-client-jYfk9nrl.js","/assets/images/fonts/be-vietnam-pro-latin-400-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-500-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-600-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-700-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-ext-400-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-ext-500-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-ext-600-normal.woff2","/assets/images/fonts/be-vietnam-pro-latin-ext-700-normal.woff2","/assets/images/fonts/be-vietnam-pro-vietnamese-400-normal.woff2","/assets/images/fonts/be-vietnam-pro-vietnamese-500-normal.woff2","/assets/images/fonts/be-vietnam-pro-vietnamese-600-normal.woff2","/assets/images/fonts/be-vietnam-pro-vietnamese-700-normal.woff2"];
+self.addEventListener('install',event=>event.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(OFFLINE_ASSETS))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('vocalab-static-')&&key!==VERSION).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('message',event=>{if(event.data?.type==='SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('fetch',event=>{
  const url=new URL(event.request.url);if(url.origin!==self.location.origin||event.request.method!=='GET')return;
