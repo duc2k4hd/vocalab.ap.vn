@@ -1,0 +1,5 @@
+ALTER TABLE ai_requests
+ ADD COLUMN cost_reserved DECIMAL(14,6) NOT NULL DEFAULT 0,
+ MODIFY COLUMN estimated_cost DECIMAL(14,6) NULL,
+ ADD COLUMN price_snapshot JSON NULL,
+ ADD COLUMN usage_actual BOOLEAN NOT NULL DEFAULT 0;
