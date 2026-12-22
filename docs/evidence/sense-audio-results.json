@@ -1,0 +1,34 @@
+{
+    "timestamp": "2026-12-22T16:38:35+00:00",
+    "environment": "isolated MySQL, genuine ffmpeg MP3\/cache\/SSML policy tests; no live Azure synthesis",
+    "results": [
+        {
+            "case": "unapproved mappings stay unavailable and missing sense mappings never reuse generic audio",
+            "status": "pass"
+        },
+        {
+            "case": "headword\/IPA\/voice\/approval schema rejects unsafe or mismatched editorial input",
+            "status": "pass"
+        },
+        {
+            "case": "two senses retain separate approved pronunciations and dictionary metadata",
+            "status": "pass"
+        },
+        {
+            "case": "SSML uses a real IPA phoneme element and escapes text\/attribute content",
+            "status": "pass"
+        },
+        {
+            "case": "prewarm jobs deduplicate per source sense accent version and need a configured real provider",
+            "status": "pass"
+        },
+        {
+            "case": "system character\/request reservations fail closed without exceeding daily quota",
+            "status": "pass"
+        },
+        {
+            "case": "real decoded cached MP3 is reused without consuming another provider reservation",
+            "status": "pass"
+        }
+    ]
+}

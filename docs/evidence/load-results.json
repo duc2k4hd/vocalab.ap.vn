@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T14:22:16.455Z",
+  "timestamp": "2026-12-22T16:16:10.124Z",
   "base": "http://127.0.0.1:8081",
   "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor           ",
   "logical_cpus": 16,
@@ -14,9 +14,9 @@
       "name": "lesson-read-first",
       "requests": 50,
       "concurrency": 50,
-      "p50_ms": 88.2421,
-      "p95_ms": 92.4219,
-      "max_ms": 114.45349999999999,
+      "p50_ms": 73.18620000000001,
+      "p95_ms": 75.7648,
+      "max_ms": 90.4966,
       "failures": 0,
       "statuses": [
         200
@@ -26,9 +26,9 @@
       "name": "lesson-read-warm",
       "requests": 250,
       "concurrency": 50,
-      "p50_ms": 40.54249999999999,
-      "p95_ms": 52.28800000000001,
-      "max_ms": 71.50810000000001,
+      "p50_ms": 35.61670000000004,
+      "p95_ms": 104.9472,
+      "max_ms": 106.8483,
       "failures": 0,
       "statuses": [
         200
@@ -38,9 +38,9 @@
       "name": "dictionary-prefix-first",
       "requests": 50,
       "concurrency": 50,
-      "p50_ms": 38.704499999999996,
-      "p95_ms": 40.45740000000001,
-      "max_ms": 40.66790000000003,
+      "p50_ms": 25.842600000000004,
+      "p95_ms": 34.88650000000001,
+      "max_ms": 36.25540000000001,
       "failures": 0,
       "statuses": [
         200
@@ -50,9 +50,9 @@
       "name": "dictionary-prefix-warm",
       "requests": 250,
       "concurrency": 50,
-      "p50_ms": 34.52479999999997,
-      "p95_ms": 46.20279999999997,
-      "max_ms": 50.34019999999998,
+      "p50_ms": 27.492899999999963,
+      "p95_ms": 70.71839999999997,
+      "max_ms": 86.21539999999999,
       "failures": 0,
       "statuses": [
         200
@@ -62,9 +62,9 @@
       "name": "review-submit",
       "requests": 50,
       "concurrency": 50,
-      "p50_ms": 98.71690000000001,
-      "p95_ms": 110.35250000000008,
-      "max_ms": 110.72220000000004,
+      "p50_ms": 89.1040999999999,
+      "p95_ms": 95.02869999999996,
+      "max_ms": 95.4339,
       "failures": 0,
       "statuses": [
         200

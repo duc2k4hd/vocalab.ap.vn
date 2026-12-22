@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-22T14:21:04.190Z",
+  "timestamp": "2026-12-22T16:50:45.187Z",
   "base": "http://127.0.0.1:8082",
   "results": [
     {
@@ -12,6 +12,18 @@
     },
     {
       "case": "curriculum editor UI saves validated real draft",
+      "status": "pass"
+    },
+    {
+      "case": "visual editor clones a lesson into an independent draft version and previews accepted answers",
+      "status": "pass"
+    },
+    {
+      "case": "topic lookup shows source sense and dictionary filter follows the exact topic link",
+      "status": "pass"
+    },
+    {
+      "case": "mail UI previews security and verification templates without creating token or sending email",
       "status": "pass"
     }
   ]

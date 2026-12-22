@@ -1,0 +1,19 @@
+{
+  "timestamp": "2026-12-22T16:50:37.872Z",
+  "base": "http://127.0.0.1:8080",
+  "environment": "Chromium synthetic microphone, actual browser recorder; no live Azure or paid AI call",
+  "results": [
+    {
+      "case": "sounds practice records actual MediaRecorder audio, changes pairs and passes its context to speaking",
+      "status": "pass"
+    },
+    {
+      "case": "runtime controls save actual settings and expose provider flags/defaults/retention without secrets",
+      "status": "pass"
+    },
+    {
+      "case": "audio editor resolves a real source sense and offers distinct accent voice mappings",
+      "status": "pass"
+    }
+  ]
+}

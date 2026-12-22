@@ -1,5 +1,5 @@
 {
-    "timestamp": "2026-12-22T14:22:22+00:00",
+    "timestamp": "2026-12-22T16:15:41+00:00",
     "php": "8.5.10",
     "mysql": "9.1.0",
     "source_id": "68a5594836e6df8a3fab6eae5efda870ec8044f1",
@@ -27,10 +27,28 @@
         }
     ],
     "curriculum": {
-        "lessons": 12,
-        "steps": 296,
-        "senses": 40,
+        "lessons": 30,
+        "steps": 740,
+        "senses": 100,
         "version": 5
+    },
+    "curriculum_by_track": [
+        {
+            "track": "general",
+            "lessons": 30,
+            "steps": 740,
+            "senses": 100
+        },
+        {
+            "track": "specialist",
+            "lessons": 9,
+            "steps": 222,
+            "senses": 30
+        }
+    ],
+    "topics": {
+        "topics": 13,
+        "mapped_senses": 130
     },
     "rank_coverage": {
         "ranks": 177683,

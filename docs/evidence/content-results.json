@@ -1,0 +1,30 @@
+{
+    "timestamp": "2026-12-22T16:42:29+00:00",
+    "environment": "Isolated MySQL database with complete real pinned dictionary; dropped at process shutdown",
+    "results": [
+        {
+            "case": "full curriculum build and repeat are idempotent: 39 lessons, 962 steps, 130 senses",
+            "status": "pass"
+        },
+        {
+            "case": "editor rejects wrong skills, mismapped word, duplicate options and impossible reorder",
+            "status": "pass"
+        },
+        {
+            "case": "draft versioning preserves prior answers, strips target word from typing and avoids duplicate publish",
+            "status": "pass"
+        },
+        {
+            "case": "reorder supports valid alternate sentences and stores a non-answer token order",
+            "status": "pass"
+        },
+        {
+            "case": "sense topics affect exact meanings\/search; manual clear survives curriculum reseed",
+            "status": "pass"
+        },
+        {
+            "case": "specialist prerequisites enforced; checkpoint challenge never grants general curriculum progress",
+            "status": "pass"
+        }
+    ]
+}

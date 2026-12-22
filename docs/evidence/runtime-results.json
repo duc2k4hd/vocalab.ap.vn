@@ -1,0 +1,22 @@
+{
+    "timestamp": "2026-12-22T16:39:04+00:00",
+    "environment": "isolated MySQL; actual feature gates and account defaults, no live providers",
+    "results": [
+        {
+            "case": "operational schema rejects unsafe booleans, timezone and excessive retention\/quota",
+            "status": "pass"
+        },
+        {
+            "case": "new account defaults apply once and do not overwrite existing personal preferences",
+            "status": "pass"
+        },
+        {
+            "case": "disabled AI, streaming, cloud speech and new offline packs reject before provider or data mutation",
+            "status": "pass"
+        },
+        {
+            "case": "saved global TTS limits are enforced by the actual reservation service",
+            "status": "pass"
+        }
+    ]
+}

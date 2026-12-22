@@ -1,0 +1,30 @@
+{
+    "timestamp": "2026-12-22T17:00:25+00:00",
+    "environment": "isolated MySQL; actual parallel PHP and loopback provider network contracts, no live paid service",
+    "results": [
+        {
+            "case": "real chat response replay creates one provider ledger row and one conversation pair",
+            "status": "pass"
+        },
+        {
+            "case": "same UUID in another account cannot expose a saved result",
+            "status": "pass"
+        },
+        {
+            "case": "failed and uncertain calls do not automatically make another paid attempt",
+            "status": "pass"
+        },
+        {
+            "case": "two PHP processes claim a shared request once under concurrent retry",
+            "status": "pass"
+        },
+        {
+            "case": "real SSE contract completes once and stores a replay without a second stream",
+            "status": "pass"
+        },
+        {
+            "case": "cleared responses retain a tombstone and account deletion removes replay data",
+            "status": "pass"
+        }
+    ]
+}

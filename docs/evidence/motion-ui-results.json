@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-22T16:50:51.745Z",
+  "base": "http://127.0.0.1:8080",
+  "results": [
+    {
+      "case": "desktop shared word changes all four stages and reverses with scroll without autoplay",
+      "status": "pass"
+    },
+    {
+      "case": "mobile controls work with inactive panels inert and reduced motion exposes all text",
+      "status": "pass"
+    },
+    {
+      "case": "no JavaScript still exposes the full journey and hides non-working preview controls",
+      "status": "pass"
+    }
+  ]
+}

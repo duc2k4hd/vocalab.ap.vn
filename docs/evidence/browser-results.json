@@ -1,6 +1,6 @@
 {
-  "time": "2026-12-22T14:19:46.046Z",
-  "environment": "Windows local PHP dev server; CLI-created test identities, not live Google",
+  "time": "2026-12-22T16:49:58.580Z",
+  "environment": "Windows local http://127.0.0.1:8080; CLI-created test identities, not live Google",
   "results": [
     {
       "case": "SSR landing, public routes and real 404",

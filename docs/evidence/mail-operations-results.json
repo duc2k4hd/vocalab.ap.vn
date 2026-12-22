@@ -1,0 +1,38 @@
+{
+    "timestamp": "2026-12-22T16:37:30+00:00",
+    "environment": "Isolated MySQL and isolated private .eml directory; MAIL_LIVE_ENABLED=false, no real SMTP delivery",
+    "results": [
+        {
+            "case": "sender\/reply-to validation keeps encrypted transport and rejects header injection",
+            "status": "pass"
+        },
+        {
+            "case": "template schema protects purpose links and escapes HTML in real preview",
+            "status": "pass"
+        },
+        {
+            "case": "dry-run writes MIME with real sender\/reply\/explicit recipient in isolated private directory",
+            "status": "pass"
+        },
+        {
+            "case": "expired\/superseded contact verification is suppressed instead of sending a dead link",
+            "status": "pass"
+        },
+        {
+            "case": "verified contact change queues one security email to Google identity without learning unsubscribe",
+            "status": "pass"
+        },
+        {
+            "case": "support response persists and deduplicates notification\/outbox without exposing reply as HTML",
+            "status": "pass"
+        },
+        {
+            "case": "manual retries require uncertain-provider confirmation and are bounded",
+            "status": "pass"
+        },
+        {
+            "case": "role manager cannot grant secrets or alter trusted admin; demotion clears secrets permanently",
+            "status": "pass"
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "timestamp": "2026-12-22T16:59:03+00:00",
+    "environment": "Isolated MySQL, real parallel PHP processes, loopback fake provider contracts only; not live 9router",
+    "results": [
+        {
+            "case": "enabled money budget refuses unpriced model before creating a request",
+            "status": "pass"
+        },
+        {
+            "case": "two real PHP processes contend for one monetary reservation without overspending",
+            "status": "pass"
+        },
+        {
+            "case": "actual token usage uses immutable price snapshot while missing usage keeps a reservation",
+            "status": "pass"
+        },
+        {
+            "case": "unpriced history blocks budget until explicit dry-run and apply reconciliation",
+            "status": "pass"
+        },
+        {
+            "case": "non-stream fallback makes at most two requests and commits one conversation pair",
+            "status": "pass"
+        },
+        {
+            "case": "chat\/stream\/JSON\/embedding probes verify only their own real contract response",
+            "status": "pass"
+        },
+        {
+            "case": "admin role alone cannot manage provider secrets; separate explicit permission is required",
+            "status": "pass"
+        },
+        {
+            "case": "account deletion anonymizes billing usage without resetting the global budget",
+            "status": "pass"
+        }
+    ]
+}
