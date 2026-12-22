@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+namespace App\Services;
+final class MailTemplates {
+    public static function defaults():array {return [
+        'welcome'=>['subject'=>'Chào mừng bạn đến VocaLab','body'=>"Chào {display_name},\n\nBắt đầu với một bài ngắn, sau đó ôn những nghĩa đã học. Tiến độ được lưu theo tài khoản của bạn.\n\nMở kế hoạch: {app_url}/app\nQuản lý email học tập: {unsubscribe_url}"],
+        'reminder'=>['subject'=>'Một bài học ngắn đang chờ bạn','body'=>"Chào {display_name},\n\nBạn có thể tiếp tục bài đã lưu hoặc ôn đến hạn hôm nay.\n{app_url}/app\n\nNgừng nhắc học và tổng kết tuần: {unsubscribe_url}"],
+        'weekly'=>['subject'=>'Nhìn lại một tuần học cùng VocaLab','body'=>"Chào {display_name},\n\nTrong 7 ngày gần đây theo múi giờ đã chọn: {weekly_lessons} bài hoàn thành, {weekly_reviews} lượt ôn.\n\nTiếp tục: {app_url}/app\nNgừng email học tập: {unsubscribe_url}"],
+        'contact_verification'=>['subject'=>'Xác minh email liên hệ VocaLab','body'=>"Mở link để xác minh email liên hệ của bạn:\n{verify_url}\n\nLink có hiệu lực 24 giờ và chỉ dùng một lần. Nếu không phải bạn yêu cầu, hãy bỏ qua thư này. Email đăng nhập Google không thay đổi."],
+        'security'=>['subject'=>'Thông báo bảo mật tài khoản VocaLab','body'=>"Chào {display_name},\n\n{security_notice}\n\nNếu không phải bạn thực hiện, kiểm tra tài khoản Google và hồ sơ VocaLab tại {app_url}/app/settings . Đây là email giao dịch cần thiết, tách khỏi tùy chọn nhắc học."],
+        'support'=>['subject'=>'Yêu cầu hỗ trợ VocaLab đã được cập nhật','body'=>"Chào {display_name},\n\nBáo lỗi #{report_id} có trạng thái: {report_status}.\n{support_reply}\n\nXem thông báo: {app_url}/app/notifications"],
+        'test'=>['subject'=>'Thư kiểm tra cấu hình VocaLab','body'=>"Đây là thư kiểm tra do quản trị viên chủ động yêu cầu.\n\nSMTP accepted không bảo đảm delivered/read. Kiểm tra hộp thư và log provider trước khi bật gửi thật.\n{app_url}/app"],
+    ];}
+    public static function listing():array {return array_replace(self::defaults(),Operations::setting('mail_templates'));}
+    public static function validate(string $kind,array $p):array {
+        if(!isset(self::defaults()[$kind]))throw new HttpError(404,'Không có loại template này.');$subject=trim((string)($p['subject']??''));$body=trim((string)($p['body']??''));
+        if(!$subject||mb_strlen($subject)>150||preg_match('/[\r\n]/',$subject)||!$body||mb_strlen($body)>10000)throw new HttpError(422,'Subject từ 1–150 ký tự một dòng; nội dung từ 1–10000 ký tự.');
+        preg_match_all('/\{([a-z_]+)\}/',$subject,$subjectMatches);foreach($subjectMatches[1] as $key)if($key!=='display_name')throw new HttpError(422,'Subject không được chứa token hoặc biến nội dung riêng tư.');
+        $allowed=['display_name','app_url'];if(in_array($kind,['welcome','reminder','weekly'],true))$allowed[]='unsubscribe_url';if($kind==='weekly')$allowed=array_merge($allowed,['weekly_lessons','weekly_reviews']);if($kind==='contact_verification')$allowed[]='verify_url';if($kind==='security')$allowed[]='security_notice';if($kind==='support')$allowed=array_merge($allowed,['report_id','report_status','support_reply']);preg_match_all('/\{([a-z_]+)\}/',$subject.' '.$body,$matches);foreach($matches[1] as $key)if(!in_array($key,$allowed,true))throw new HttpError(422,'Biến không được hỗ trợ cho loại thư này: '.$key);
+        if($kind==='contact_verification'&&!str_contains($body,'{verify_url}'))throw new HttpError(422,'Template xác minh cần {verify_url}.');if(in_array($kind,['welcome','reminder','weekly'],true)&&!str_contains($body,'{unsubscribe_url}'))throw new HttpError(422,'Email học tập cần {unsubscribe_url}.');if($kind==='security'&&!str_contains($body,'{security_notice}'))throw new HttpError(422,'Thông báo bảo mật cần {security_notice}.');
+        return ['subject'=>$subject,'body'=>$body];
+    }
+    public static function save(string $kind,array $p,int $actor):array {$validated=self::validate($kind,$p);$templates=Operations::setting('mail_templates');$templates[$kind]=$validated;Operations::saveSetting('mail_templates',$templates,$actor);return ['saved'=>true];}
+    public static function preview(string $kind,array $p):array {
+        $template=self::validate($kind,$p);$app=rtrim(env('APP_URL'),'/');return self::render($kind,['display_name'=>'Người học · xem trước','app_url'=>$app,'unsubscribe_url'=>$app.'/app/settings','verify_url'=>$app.'/app/settings','weekly_lessons'=>0,'weekly_reviews'=>0,'security_notice'=>'Ví dụ thông báo thay đổi email liên hệ; không phải sự kiện thật.','report_id'=>'xem-truoc','report_status'=>'đã xử lý (ví dụ)','support_reply'=>'Đây là nội dung phản hồi minh họa cho bản xem trước.'],true,$template)+['preview'=>true];
+    }
+    public static function render(string $kind,array $context,bool $preview=false,?array $override=null):array {
+        $template=$override??self::listing()[$kind]??self::defaults()['test'];$replace=[];foreach($context as $key=>$value)$replace['{'.$key.'}']=(string)$value;$subject=strtr($template['subject'],$replace);$text=strtr($template['body'],$replace);$app=$context['app_url'];$logo='';
+        if(parse_url($app,PHP_URL_SCHEME)==='https')$logo='<img src="'.e($app).'/assets/images/icon-192.png" width="40" height="40" alt="VocaLab" style="display:block;margin-bottom:16px">';
+        $target=$kind==='contact_verification'?$context['verify_url']:$app.($kind==='support'?'/app/notifications':($kind==='security'?'/app/settings':'/app'));$caption=$kind==='contact_verification'?'Xác minh email':($kind==='support'?'Xem phản hồi':($kind==='security'?'Kiểm tra hồ sơ':'Mở không gian học'));
+        $cta=$preview?'<span style="display:inline-block;padding:12px 20px;background:#2555c7;color:white;border-radius:8px">'.e($caption).' · xem trước</span>':'<a href="'.e($target).'" style="display:inline-block;padding:12px 20px;background:#2555c7;color:white;border-radius:8px;text-decoration:none">'.e($caption).'</a>';
+        $bodyHtml=nl2br(e($text));
+        if(!$preview){foreach(['verify_url','unsubscribe_url'] as $linkKey){$url=(string)($context[$linkKey]??'');if($url!==''&&str_starts_with($url,rtrim($app,'/').'/')&&in_array(parse_url($url,PHP_URL_SCHEME),['https','http'],true))$bodyHtml=str_replace(e($url),'<a href="'.e($url).'">'.e($url).'</a>',$bodyHtml);}}
+        $html='<!doctype html><html lang="vi"><head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><style>@media(prefers-color-scheme:dark){body{background:#121a24!important;color:#edf1f7!important}.mail-card{background:#1b2532!important;border-color:#354253!important}}</style></head><body style="margin:0;background:#f4f5f2;color:#17273a;font:16px/1.7 Arial,sans-serif"><table role="presentation" width="100%"><tr><td style="padding:24px 12px"><div class="mail-card" style="max-width:560px;overflow-wrap:anywhere;word-break:break-word;margin:auto;padding:28px;background:#ffffff;border:1px solid #dfe3e8;border-radius:10px">'.$logo.'<p style="font-weight:bold;color:#2555c7">VocaLab</p><h1 style="font-size:23px;line-height:1.4">'.e($subject).'</h1><p>'.$bodyHtml.'</p><p>'.$cta.'</p><hr style="border:0;border-top:1px solid #dfe3e8"><p style="font-size:12px;color:#5c687a">'.e($app).' · '.($preview?'Bản xem trước, không gửi email hoặc tạo token.':'VocaLab · Một chút, mỗi ngày.').'</p></div></td></tr></table></body></html>';
+        return ['subject'=>$subject,'text'=>$text,'html'=>$html];
+    }
+}
