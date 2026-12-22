@@ -3,6 +3,12 @@ declare(strict_types=1);
 namespace App\Services;
 use App\Repositories\DB;
 final class ContentJobs {
+    public static function estimate(string $kind,array $ids):array {
+        if(!in_array($kind,['ai_classify','ai_generate'],true)||!$ids||count($ids)>20)throw new HttpError(422,'Chọn loại tác vụ và tối đa 20 nghĩa.');
+        $ids=array_values(array_unique(array_map('intval',$ids)));$source=DictionaryRepository::active();$c=AI::config();$purpose=$kind==='ai_classify'?'classification':'generation';$c['model']=$c['models'][$purpose]??$c['model'];$input=0;$money=0;$known=true;
+        foreach($ids as $id){$sense=DictionaryRepository::sense($source,$id);$tokens=strlen(json_encode_safe(['word'=>$sense['word'],'pos'=>$sense['pos'],'meaning'=>$sense['definition'],'example'=>$sense['example']]))+4096;$input+=$tokens;$quote=AIBudget::quote($c,$tokens);$known=$known&&$quote['price_snapshot']!==null;$money+=$quote['cost_reserved'];}
+        return ['dry_run'=>true,'requests'=>count($ids),'model'=>$c['model'],'input_token_reservation_estimate'=>$input,'output_token_limit_total'=>count($ids)*min(1500,(int)($c['max_tokens']??700)),'estimate_usd'=>$known?$money:null,'money_estimate_known'=>$known,'policy'=>'Planning only: bytes plus prompt allowance estimate tokens conservatively. No AI request or job created; provider usage may differ.'];
+    }
     public static function enqueue(int $actor,string $kind,array $ids): array {
         if(!in_array($kind,['ai_classify','ai_generate'],true))throw new HttpError(422,'Loại job không hợp lệ.');
         $ids=array_values(array_unique(array_map('intval',$ids)));if(!$ids||count($ids)>20)throw new HttpError(422,'Chọn từ 1 đến 20 nghĩa mỗi batch.');
@@ -11,6 +17,7 @@ final class ContentJobs {
         Operations::audit($actor,'jobs.enqueue',$kind,['requested'=>count($ids),'queued'=>$count]);return ['queued'=>$count,'requested'=>count($ids)];
     }
     public static function process(array $job): array {
+        if($job['kind']==='audio_prewarm'){$p=json_decode($job['payload'],true);return SenseAudio::synthesize($p['source_id'],(int)$p['sense_id'],$p['accent']);}
         if($job['kind']==='file_delete'){$p=json_decode($job['payload'],true);return AccountDeletion::removeFiles($p['files']??[]);}
         if($job['kind']==='dictionary_export'){$p=json_decode($job['payload'],true);return DictionaryExport::create($p['source_id'],(int)$job['id']);}
         $p=json_decode($job['payload'],true);$sense=DictionaryRepository::sense($p['source_id'],(int)$p['sense_id']);

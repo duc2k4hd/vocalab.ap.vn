@@ -4,6 +4,7 @@ http.createServer(async (req,res)=>{
  res.setHeader('Content-Type','application/json');
  if(req.url.endsWith('/models')){res.end(JSON.stringify({data:[{id:'contract-test-model'}]}));return;}
  const p=JSON.parse(raw||'{}'),mode=p.model;
+ if(mode?.startsWith('probe-')){const marker=JSON.stringify(p).match(/vocalab-probe-[a-f0-9-]+/)?.[0]??'invalid-marker';if(mode==='probe-embeddings'){res.end(JSON.stringify({data:[{embedding:[.1,.2,.3]}],usage:{prompt_tokens:10,total_tokens:10}}));return;}if(p.stream){res.setHeader('Content-Type','text/event-stream');res.write('data: '+JSON.stringify({choices:[{delta:{content:marker}}]})+'\n\n');res.write('data: '+JSON.stringify({choices:[],usage:{prompt_tokens:10,completion_tokens:10}})+'\n\n');res.end('data: [DONE]\n\n');return;}res.end(JSON.stringify({choices:[{message:{content:mode==='probe-json'?JSON.stringify({ok:true,marker}):marker}}],usage:{prompt_tokens:10,completion_tokens:10}}));return;}
  if(['401','429','500'].includes(mode)){res.writeHead(Number(mode));res.end('{}');return;}
  if(p.stream){
   res.setHeader('Content-Type','text/event-stream');

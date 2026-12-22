@@ -2,7 +2,7 @@
 
 Webapp/PWA học tiếng Anh cho người Việt, PHP MVC + MySQL + Vue 3/TypeScript. `index.php` nằm ở **thư mục gốc**. Không có Node backend. Dữ liệu học, lịch ôn và sổ tay được lưu thật trong MySQL.
 
-Ứng dụng đã có toàn bộ từ điển, chương trình Foundation có version, bài nhận diện/gõ/nghe/sắp xếp câu, luyện nói/viết tùy chọn, SM-2, onboarding, guided sandbox, sổ tay, hồ sơ, Google OIDC, admin và outbox. Các adapter AI/Azure/SMTP cần cấu hình thật để kiểm tra live. Xem [báo cáo kiểm thử](docs/TEST_REPORT.md), [ma trận yêu cầu](docs/REQUIREMENTS_MATRIX.md) và [tiến độ](docs/PROGRESS.md) để biết giới hạn chính xác; không coi mọi dòng đặc tả đã nghiệm thu chỉ vì có mã nguồn.
+Ứng dụng đã có toàn bộ từ điển, 39 bài có version (30 phổ thông và 9 chuyên ngành), gói offline opt-in, bài nhận diện/gõ/nghe/sắp xếp câu, luyện nói/viết tùy chọn, SM-2, onboarding, guided sandbox, sổ tay, hồ sơ, Google OIDC, admin và outbox. Các adapter AI/Azure/SMTP cần cấu hình thật để kiểm tra live. Xem [báo cáo kiểm thử](docs/TEST_REPORT.md), [ma trận yêu cầu](docs/REQUIREMENTS_MATRIX.md) và [tiến độ](docs/PROGRESS.md) để biết giới hạn chính xác; không coi mọi dòng đặc tả đã nghiệm thu chỉ vì có mã nguồn.
 
 ## Cài từ môi trường sạch
 
@@ -40,11 +40,12 @@ Trong Google Cloud, tạo OAuth Web Client, bật consent screen, chỉ dùng sc
 
 ```powershell
 php bin/console user:grant verified-email@example.com admin
+php bin/console user:permission verified-email@example.com secrets on
 ```
 
-Lệnh chỉ tìm danh tính có email đã xác minh; không mặc định người dùng đầu tiên thành admin. Có thể dùng Google subject thay email. Roles: learner, support, editor, admin; cấu hình secrets chỉ dành admin.
+Lệnh chỉ tìm danh tính có email đã xác minh; không mặc định người dùng đầu tiên thành admin. Có thể dùng Google subject thay email. Roles: learner, support, editor, admin; quản lý API key cần quyền secrets cấp riêng, không tự có khi được gán admin.
 
-URL chính: `/`, `/login`, `/app`, `/app/onboarding`, `/app/path`, `/app/lesson/:id`, `/app/review`, `/app/dictionary`, `/app/words/:id`, `/app/notebook`, `/app/practice/listening`, `/app/practice/speaking`, `/app/ai-tutor`, `/app/progress`, `/app/settings`, `/app/tour`, `/admin`, `/admin/catalog`.
+URL chính: `/`, `/login`, `/app`, `/app/onboarding`, `/app/path`, `/app/specialist`, `/app/downloads`, `/app/practice/sounds`, `/app/lesson/:id`, `/app/review`, `/app/dictionary`, `/app/words/:id`, `/app/notebook`, `/app/practice/listening`, `/app/practice/speaking`, `/app/ai-tutor`, `/app/progress`, `/app/settings`, `/app/tour`, `/admin`, `/admin/catalog`.
 
 ## Worker, AI, âm thanh, email
 
@@ -66,6 +67,9 @@ Email mặc định `MAIL_LIVE_ENABLED=false`: worker ghi `.eml` vào storage/pr
 
 ```powershell
 php tests/domain.php
+php tests/auth-identity.php
+php tests/runtime.php
+php tests/offline.php
 node tests/provider-server.mjs
 ```
 
@@ -73,6 +77,12 @@ Giữ fake provider riêng ở terminal thử nghiệm, rồi:
 
 ```powershell
 php tests/providers.php
+php tests/ai-budget.php
+php tests/paid-requests.php
+php tests/mail-operations.php
+php tests/sense-audio.php
+php tests/content.php
+php tests/curriculum-path.php
 php tests/import-pipeline.php
 php tests/learning-extended.php
 php tests/curriculum-path.php
@@ -108,9 +118,9 @@ Chưa publish production hoặc thay DNS. Các kiểm tra live cần tài khoả
 
 ## Trạng thái bàn giao ngày 22/12/2026
 
-MySQL hiện có 106.555 mục từ / 177.683 nghĩa. Chương trình công bố là Foundation v5: 12 bài, 296 bước, 40 nghĩa; các phiên bản trước được giữ. Toàn bộ nghĩa có rank nội bộ, CEFR sense vẫn NULL. Không coi toàn bộ từ điển là bộ bài A1–C2 đã được biên tập.
+MySQL hiện có 106.555 mục từ / 177.683 nghĩa. Chương trình công bố có 39 bài / 962 bước / 130 nghĩa: Foundation v5 cùng phần mở rộng phổ thông và 9 bài chuyên ngành; các phiên bản trước được giữ. Toàn bộ nghĩa có rank nội bộ, CEFR sense vẫn NULL. Không coi toàn bộ từ điển là bộ bài A1–C2 đã được biên tập.
 
-Đọc [phần chưa nghiệm thu](docs/REMAINING_WORK.md), [checklist](docs/IMPLEMENTATION_PLAN.md), [ma trận 433 yêu cầu](docs/REQUIREMENTS_MATRIX.md). Gói offline, chương trình nâng cao và một số công cụ quản trị/motion còn thiếu chức năng; đây không chỉ là vấn đề API key. Không tuyên bố hoàn thành toàn bộ đặc tả.
+Đọc [phần chưa nghiệm thu](docs/REMAINING_WORK.md), [checklist](docs/IMPLEMENTATION_PLAN.md), [ma trận 433 yêu cầu](docs/REQUIREMENTS_MATRIX.md). Gói offline, visual editor/clone, chủ đề, AI budget/probes, mail templates, audio mapping và shared-word motion đã có kiểm thử local. Độ bao phủ nội dung, thẩm định sư phạm, dữ liệu tần suất có phép và thiết bị thật vẫn còn mở. Không tuyên bố hoàn thành toàn bộ đặc tả.
 
 Các script UI bổ sung dùng mặc định Nginx local :8082; để chạy cùng PHP dev :8080, đặt `$env:VOCALAB_TEST_URL='http://127.0.0.1:8080'` trước toàn bộ nhóm UI. Chạy `advanced-ui.mjs` ngay sau `browser.mjs` vì nó tiếp tục trạng thái bài do test trước tạo. `export.mjs` chạy worker ở môi trường local với mail dry-run. Race/load/security/Lighthouse cần các server local như mô tả trong TEST_REPORT; sửa origin/config test theo máy, không chạy lên production.
 

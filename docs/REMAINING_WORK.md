@@ -1,22 +1,22 @@
 # Phần chưa nghiệm thu
 
-Ứng dụng đã có luồng học thực tế và toàn bộ từ điển, nhưng chưa đạt toàn bộ đặc tả. Các mục dưới đây vẫn là yêu cầu còn mở; không được coi là đã hoàn thành chỉ vì có adapter hoặc màn hình.
+Ứng dụng có dữ liệu thật và các luồng học chạy được. Các phần dưới đây chưa được nghiệm thu toàn bộ; mã adapter hoặc kiểm thử bằng provider giả không thay thế kết quả live.
 
-| Mục | Trạng thái và ảnh hưởng |
+| Phụ thuộc | Trạng thái và ảnh hưởng |
 |---|---|
-| Google login live | Cấu hình Google hiện có và đã giữ nguyên. Redirect Google, state/nonce/PKCE và callback âm tính đã thử. Consent/token callback thành công, expired token/replay theo provider thật chưa thử bằng tài khoản tương tác. |
-| 9router live | Thiếu API key/model hoạt động. Adapter, SSE, quota và lỗi đã qua contract provider độc lập. Chưa xác nhận model/capability/usage/chi phí thực tế. |
-| Azure Speech/TTS live | Thiếu region/key dùng được. Có upload/giải mã/ghi âm/nghe lại thật, adapter assessment/TTS/cache và ưu tiên cloud trong bài; chưa có điểm/provider voice live được xác minh. |
-| SMTP/DNS | Live mail tắt; thư thử là dry_run. Cần SMTP thật và SPF/DKIM/DMARC theo nhà cung cấp. Chưa thử delivery/bounce/webhook hoặc Gmail/Outlook thực. |
-| Thiết bị/production | Chưa thử điện thoại iOS/Android thật, bàn phím ảo và quyền mic bị thu hồi giữa phiên trên thiết bị; chưa triển khai TLS/proxy/VPS/DNS production. WebKit desktop không đại diện iPhone thật. |
+| Google live | Cấu hình đã có và được giữ nguyên. SDK/state/nonce/PKCE, callback âm tính, chính sách cùng subject và return path đã kiểm thử. Chưa có consent/token callback thành công bằng người dùng tương tác. |
+| 9router live | Chưa có cấu hình URL/model/key đầy đủ. Chat/SSE/budget/fallback/capability probes/idempotency đã thử qua provider kiểm thử riêng; chưa xác minh model/usage/chất lượng/chi phí live. |
+| Azure live | Chưa có provider/region/key. Ghi âm/giải mã/nghe lại, mapping sense–accent–voice–IPA, SSML, cache, quota và job tạo trước đã có. Chưa nghe/duyệt chất lượng audio thật hoặc đánh giá phát âm live. Không có mapping audio được tự duyệt hàng loạt. |
+| SMTP/DNS | Chưa có transport thật; live tắt. Có 7 template, sender/reply-to, preview, outbox/test/retry/security/support. Cần SMTP và SPF/DKIM/DMARC thật; chưa kiểm tra delivery/bounce/webhook/Gmail/Outlook. |
+| Thiết bị/production | Chưa thử iOS/Android thật, bàn phím ảo, thu hồi mic trên thiết bị, screen reader toàn app; chưa TLS/proxy/VPS/DNS production. WebKit emulation không phải iPhone thật. |
 
-Những phần sau **không phải chỉ thiếu key** và còn cần triển khai/biên tập thêm:
+Các yêu cầu cần nội dung hoặc kiểm định thêm:
 
-- Chương trình A1–C2/chuyên ngành, ngân hàng câu/ngữ pháp và minimal pairs được biên tập đầy đủ. Hiện công bố 12 bài Foundation; kho từ điển lớn không thay thế chương trình học. Trình soạn version thủ công và pipeline AI nháp đã có, không tự xuất bản hàng loạt.
-- Gói bài/audio offline opt-in với TTL/dung lượng/xóa gói và đồng bộ câu trả lời offline. Hiện PWA chỉ cache tài nguyên tĩnh và trang hướng dẫn mất mạng; học chính thức cần mạng.
-- Tần suất spoken/written từ nguồn được cấp quyền, taxonomy chủ đề và filter chủ đề đầy đủ. CEFR-J là tham chiếu headword/POS, không phải CEFR đã duyệt cho từng nghĩa.
-- Motion landing có connector hai chiều, chips và sticky preview nhẹ; chưa có đầy đủ shared-element morph qua nghe → nói → lịch ôn như storyboard. Chưa có đo animation trên điện thoại yếu thật.
-- Admin có nghiệp vụ cốt lõi nhưng chưa đủ tất cả công cụ nâng cao: trình biên tập trực quan thay JSON, voice/heteronym mapping, quản lý template bảo mật/hỗ trợ, feature flags/branding/retention có UI đầy đủ, ngân sách tiền theo bảng giá model và mọi capability model tự chẩn đoán. Hiện quota request/tokens là giới hạn chính; không khẳng định đã đo chính xác chi phí tiền.
-- Kiểm định sư phạm độc lập cho toàn bộ nội dung, kiểm tra screen reader thủ công toàn app, mọi trạng thái lỗi/loading ở mọi breakpoint, update/account-switch/offline conflict trên thiết bị thật. Axe các trang đã thử không đồng nghĩa chứng nhận toàn bộ WCAG 2.2 AA.
+- Chương trình hiện có 39 bài / 962 bước / 130 nghĩa: 30 bài phổ thông (740 bước), 9 bài chuyên ngành (222 bước). A1–C2 là mức mục tiêu giao tiếp của các unit khởi đầu, chưa phải khóa học toàn diện hoặc chứng nhận CEFR. Ngân hàng câu/ngữ pháp và toàn bộ nội dung cần thẩm định sư phạm độc lập; không sinh hàng loạt bài kém chất lượng để đủ số lượng.
+- Có 4 cặp âm và hướng dẫn khẩu hình để ghi/nghe lại, chuyển câu sang luyện nói thật. Chưa có khóa ngữ âm đầy đủ hoặc chuyên gia thẩm định độc lập. Giọng browser chưa được dùng để chấm bài nghe cặp âm.
+- Chưa nhập nguồn tần suất spoken/written được cấp quyền. 13 chủ đề hiện gắn 130 nghĩa chọn lọc; phần lớn corpus còn chưa gắn chủ đề. CEFR-J chỉ là tham chiếu headword/POS; CEFR từng nghĩa vẫn NULL.
+- Gói offline opt-in đã triển khai và kiểm thử mất mạng thật: 3 gói / 20 MB / 7 ngày, queue câu trả lời, sync qua server, xử lý xung đột và xóa theo tài khoản. Còn kiểm tra update/PWA/storage pressure trên thiết bị thật, không được coi test desktop là đủ.
+- Landing shared word qua 4 giai đoạn, scroll hai chiều, mobile controls, reduced-motion và no-JS đã kiểm thử. Còn profiling điện thoại yếu thực tế và kiểm tra đầy đủ mọi trạng thái tương tác/accessibility.
+- Runtime flags/defaults/retention/quota, visual editor/version/clone, topic, model budget/probes, mail templates và audio mapping có mã và kiểm thử. Còn kiểm tra vận hành end-to-end với dịch vụ thật; TTS đo request/ký tự, email đo trạng thái SMTP, không khẳng định đã đối soát hóa đơn tiền thật.
 
-`loading.svg` gốc đã tìm được và tích hợp; không còn bị chặn asset này. Chưa publish production, thay DNS hoặc gửi email production hàng loạt. Các đầu vào cấu hình không được đưa vào gói mã nguồn bàn giao.
+loading.svg gốc đã tích hợp; không còn bị chặn asset. Không thay DNS, publish production hoặc gửi email thật hàng loạt. Xem TEST_REPORT.md và evidence để phân biệt lần kiểm thử mới, kết quả lịch sử và phạm vi còn mở.

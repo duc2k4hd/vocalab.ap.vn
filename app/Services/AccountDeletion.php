@@ -13,6 +13,6 @@ final class AccountDeletion {
         $_SESSION=[];if(session_status()===PHP_SESSION_ACTIVE)session_destroy();if(PHP_SAPI!=='cli')setcookie(session_name(),'',time()-3600,'/');
     }
     public static function removeFiles(array $files): array {
-        $removed=0;foreach($files as $file){if(!is_string($file)||!preg_match('/^(?:audio-[a-f0-9-]{36}\.bin|avatar-[a-f0-9-]{36}\.webp|mail-\d+\.eml)$/',$file))continue;$path=ROOT.'/storage/private/'.$file;if(is_file($path)){if(!unlink($path))throw new \RuntimeException('Private file cleanup failed');$removed++;}}return ['removed'=>$removed];
+        $removed=0;foreach($files as $file){if(!is_string($file)||!preg_match('/^(?:audio-[a-f0-9-]{36}\.bin|avatar-[a-f0-9-]{36}\.webp|mail-\d+\.eml)$/',$file))continue;$path=(str_starts_with($file,'mail-')?MailSettings::dryRunDirectory():ROOT.'/storage/private').'/'.$file;if(is_file($path)){if(!unlink($path))throw new \RuntimeException('Private file cleanup failed');$removed++;}}return ['removed'=>$removed];
     }
 }

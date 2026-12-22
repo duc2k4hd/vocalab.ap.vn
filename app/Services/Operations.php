@@ -30,7 +30,9 @@ final class Operations {
                 $queued+=DB::run("INSERT IGNORE INTO email_outbox(user_id,kind,period_key,available_at) VALUES(?,'reminder',?,UTC_TIMESTAMP())",[$u['id'],$day])->rowCount();
             }
             foreach(DB::all('SELECT id,path FROM speaking_attempts WHERE expires_at<=UTC_TIMESTAMP()') as $a){$path=ROOT.'/storage/private/'.$a['path'];if(is_file($path))unlink($path);DB::run('DELETE FROM speaking_attempts WHERE id=?',[$a['id']]);}
-            foreach([ROOT.'/storage/private/mail-*.eml'=>7,ROOT.'/storage/exports/dictionary-*.zip'=>7,ROOT.'/storage/backups/vocalab-*.sql'=>30,ROOT.'/storage/cache/tts-*.mp3'=>30] as $pattern=>$days)foreach(glob($pattern) as $file)if(is_file($file)&&filemtime($file)<time()-$days*86400)unlink($file);
+            foreach([MailSettings::dryRunDirectory().'/mail-*.eml'=>7,ROOT.'/storage/exports/dictionary-*.zip'=>7,ROOT.'/storage/backups/vocalab-*.sql'=>30,ROOT.'/storage/cache/tts-*.mp3'=>30] as $pattern=>$days)foreach(glob($pattern) as $file)if(is_file($file)&&filemtime($file)<time()-$days*86400)unlink($file);
+            DB::run("DELETE FROM paid_request_replays WHERE created_at<DATE_SUB(UTC_TIMESTAMP(),INTERVAL 7 DAY)");
+            DB::run("DELETE FROM ai_requests WHERE created_at<DATE_SUB(UTC_TIMESTAMP(),INTERVAL 90 DAY)");
             DB::run('DELETE FROM rate_limits WHERE expires_at<DATE_SUB(UTC_TIMESTAMP(),INTERVAL 1 DAY)');
             // A crash after SMTP acceptance is ambiguous. Do not automatically send these again.
             DB::run("UPDATE email_outbox SET status='uncertain',last_error='Worker interrupted during send; check provider delivery before manual resend' WHERE status='sending' AND available_at<DATE_SUB(UTC_TIMESTAMP(),INTERVAL 10 MINUTE)");
@@ -45,33 +47,13 @@ final class Operations {
         }
         $jobs=0;
         while($jobs<$limit){$job=DB::transaction(function(){$j=DB::one("SELECT * FROM jobs WHERE status='queued' AND available_at<=UTC_TIMESTAMP() AND attempts<3 ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED");if($j)DB::run("UPDATE jobs SET status='running',attempts=attempts+1,reserved_at=UTC_TIMESTAMP() WHERE id=?",[$j['id']]);return $j;});if(!$job)break;
-            try{$result=ContentJobs::process($job);DB::run('UPDATE jobs SET status=?,result=?,last_error=NULL WHERE id=?',[in_array($job['kind'],['dictionary_export','file_delete'],true)?'completed':'review',json_encode_safe($result),$job['id']]);}
+            try{$result=ContentJobs::process($job);DB::run('UPDATE jobs SET status=?,result=?,last_error=NULL WHERE id=?',[in_array($job['kind'],['dictionary_export','file_delete','audio_prewarm'],true)?'completed':'review',json_encode_safe($result),$job['id']]);}
             catch(\Throwable $e){$retry=$e instanceof HttpError&&in_array($e->status,[429,502,504],true)&&(int)$job['attempts']<2;DB::run('UPDATE jobs SET status=?,last_error=?,available_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 10 MINUTE) WHERE id=?',[$retry?'queued':'failed',$e instanceof HttpError?$e->getMessage():'Job failed; see sanitized operational log',$job['id']]);}
             $jobs++;
         }
         return ['processed_mail'=>$processed,'processed_jobs'=>$jobs];
     }
-    private static function sendMail(array $m): void {
-        $u=DB::one('SELECT * FROM users WHERE id=?',[$m['user_id']]);if(!$u)return;$p=json_decode($u['preferences'],true);
-        if($m['kind']==='reminder'){$day=Scheduler::day($p['timezone']??'Asia/Ho_Chi_Minh');$activity=DB::one('SELECT lessons,reviews,completed_sessions FROM daily_activity WHERE user_id=? AND study_day=?',[$u['id'],$day]);if(empty($p['reminders'])||$day!==$m['period_key']||($activity&&((int)$activity['lessons']>0||(int)$activity['completed_sessions']>0||(int)$activity['reviews']>=5))){DB::run("UPDATE email_outbox SET status='suppressed' WHERE id=?",[$m['id']]);return;}}
-        if($m['kind']==='weekly'&&empty($p['weekly'])){DB::run("UPDATE email_outbox SET status='suppressed' WHERE id=?",[$m['id']]);return;}
-        $token=bin2hex(random_bytes(32));DB::run('INSERT INTO unsubscribe_tokens VALUES(?,?,?,UTC_TIMESTAMP())',[hash('sha256',$token),$u['id'],'learning_email']);$url=rtrim(env('APP_URL'),'/').'/unsubscribe/'.$token;
-        $title=match($m['kind']){'welcome'=>'Chào mừng bạn đến VocaLab','reminder'=>'Một bài học ngắn đang chờ bạn','contact_verification'=>'Xác minh email liên hệ',default=>'Bản tin học tập VocaLab'};
-        $text='Chào '.$u['name'].",\n\nDành một chút thời gian cho tiếng Anh hôm nay. Bạn có thể tiếp tục bài đã lưu tại ".env('APP_URL')."/app\n\nQuản lý email: $url\nVocaLab";
-        $html='<div style="font:16px/1.7 Arial,sans-serif;max-width:560px;margin:auto;padding:24px;color:#17273a"><h1 style="font-size:24px">VocaLab</h1><h2>'.e($title).'</h2><p>Chào '.e($u['name']).',</p><p>Một bài ngắn, từng bước rõ ràng. Tiếp tục từ nơi bạn đã dừng.</p><p><a href="'.e(env('APP_URL')).'/app">Mở bài học của bạn</a></p><hr><a href="'.e($url).'">Ngừng email học tập</a><p>'.e(env('APP_URL')).'/app</p></div>';
-        $profile=json_decode($u['profile'],true);$recipient=!empty($profile['contact_verified_at'])&&!empty($profile['contact_email'])?$profile['contact_email']:$u['email'];
-        if($m['kind']==='contact_verification'){$payload=json_decode($m['payload']??'{}',true);$recipient=$payload['email'];$link=rtrim(env('APP_URL'),'/').'/verify-email/'.self::decrypt($payload['token_encrypted']);$text="Xác minh email liên hệ của bạn tại $link . Link có hiệu lực 24 giờ. Nếu không phải bạn yêu cầu, hãy bỏ qua thư này.";$html='<div style="font:16px/1.8 Arial,sans-serif;max-width:560px;margin:auto;padding:24px"><h1>VocaLab</h1><h2>Xác minh email liên hệ</h2><p><a href="'.e($link).'">Xác minh email</a></p><p>Link có hiệu lực 24 giờ. Nếu không phải bạn yêu cầu, hãy bỏ qua thư này.</p><p>'.e($link).'</p></div>';}
-        elseif($m['kind']==='weekly'){$stats=DB::one('SELECT COALESCE(SUM(lessons),0) lessons,COALESCE(SUM(reviews),0) reviews FROM daily_activity WHERE user_id=? AND study_day>=DATE_SUB(UTC_DATE(),INTERVAL 6 DAY)',[$u['id']]);$text="Chào ".$u['name'].". Trong 7 ngày gần đây: ".$stats['lessons']." bài hoàn thành, ".$stats['reviews']." lượt ôn. Tiếp tục tại ".env('APP_URL')."/app . Quản lý email: $url";$html.='<p style="font:14px Arial">7 ngày gần đây: '.(int)$stats['lessons'].' bài · '.(int)$stats['reviews'].' lượt ôn.</p>';}
-        $id='vocalab-'.$m['id'].'@'.(parse_url(env('APP_URL'),PHP_URL_HOST)?:'localhost');
-        $message=(new Email())->from(new \Symfony\Component\Mime\Address(env('MAIL_FROM'),env('MAIL_FROM_NAME','VocaLab')))->to($recipient)->subject($title)->text($text)->html($html);
-        $message->getHeaders()->addIdHeader('Message-ID',$id);$message->getHeaders()->addTextHeader('List-Unsubscribe','<'.$url.'>');$message->getHeaders()->addTextHeader('List-Unsubscribe-Post','List-Unsubscribe=One-Click');
-        $s=self::setting('mail');$dsn=isset($s['dsn_encrypted'])?self::decrypt($s['dsn_encrypted']):env('MAIL_DSN','null://null');
-        $live=env('MAIL_LIVE_ENABLED','false')==='true';
-        if(!$live){file_put_contents(ROOT.'/storage/private/mail-'.$m['id'].'.eml',$message->toString());DB::run("UPDATE email_outbox SET status='dry_run',message_id=? WHERE id=?",[$id,$m['id']]);return;}
-        if(!preg_match('#^smtps?://#',$dsn)){DB::run("UPDATE email_outbox SET status='failed',last_error='Live mail requires a real SMTP transport; null/dry-run transport is never treated as sent' WHERE id=?",[$m['id']]);return;}
-        try{(new Mailer(Transport::fromDsn($dsn)))->send($message);DB::run("UPDATE email_outbox SET status='sent',sent_at=UTC_TIMESTAMP(),message_id=? WHERE id=?",[$id,$m['id']]);}
-        catch(\Throwable $e){DB::run('UPDATE email_outbox SET status=?,last_error=?,available_at=DATE_ADD(UTC_TIMESTAMP(),INTERVAL 5 MINUTE) WHERE id=?',[(int)$m['attempts']>=2?'failed':'queued','SMTP transport failed; inspect provider connection without exposing credentials',$m['id']]);}
-    }
+    private static function sendMail(array $m): void {OutboundMail::send($m);}
     public static function unsubscribe(string $token): void {
         if(!preg_match('/^[a-f0-9]{64}$/',$token))throw new HttpError(404,'Link không hợp lệ.');$r=DB::one("SELECT * FROM unsubscribe_tokens WHERE token_hash=? AND purpose='learning_email'",[hash('sha256',$token)]);if(!$r)throw new HttpError(404,'Link không hợp lệ.');
         $u=DB::one('SELECT preferences FROM users WHERE id=?',[$r['user_id']]);$p=json_decode($u['preferences'],true);$p['reminders']=false;$p['weekly']=false;DB::run('UPDATE users SET preferences=? WHERE id=?',[json_encode_safe($p),$r['user_id']]);
@@ -82,6 +64,7 @@ final class Operations {
     }
     public static function verifyEmail(string $token): void {
         if(!preg_match('/^[a-f0-9]{64}$/',$token))throw new HttpError(404,'Link không hợp lệ.');
-        DB::transaction(function()use($token){$v=DB::one('SELECT * FROM email_verifications WHERE token_hash=? AND expires_at>UTC_TIMESTAMP() FOR UPDATE',[hash('sha256',$token)]);if(!$v)throw new HttpError(410,'Link đã hết hạn hoặc đã sử dụng. Yêu cầu lại trong Cài đặt.');$u=DB::one('SELECT profile FROM users WHERE id=? FOR UPDATE',[$v['user_id']]);$profile=json_decode($u['profile'],true);if(($profile['contact_pending']??'')!==$v['email'])throw new HttpError(409,'Email đang chờ xác minh đã thay đổi.');$profile['contact_email']=$v['email'];$profile['contact_verified_at']=gmdate('c');unset($profile['contact_pending']);DB::run('UPDATE users SET profile=? WHERE id=?',[json_encode_safe($profile),$v['user_id']]);DB::run('DELETE FROM email_verifications WHERE user_id=?',[$v['user_id']]);});
+        DB::transaction(function()use($token){$v=DB::one('SELECT * FROM email_verifications WHERE token_hash=? AND expires_at>UTC_TIMESTAMP() FOR UPDATE',[hash('sha256',$token)]);if(!$v)throw new HttpError(410,'Link đã hết hạn hoặc đã sử dụng. Yêu cầu lại trong Cài đặt.');$u=DB::one('SELECT profile FROM users WHERE id=? FOR UPDATE',[$v['user_id']]);$profile=json_decode($u['profile'],true);if(($profile['contact_pending']??'')!==$v['email'])throw new HttpError(409,'Email đang chờ xác minh đã thay đổi.');$profile['contact_email']=$v['email'];$profile['contact_verified_at']=gmdate('c');unset($profile['contact_pending']);DB::run('UPDATE users SET profile=? WHERE id=?',[json_encode_safe($profile),$v['user_id']]);DB::run('DELETE FROM email_verifications WHERE user_id=?',[$v['user_id']]);DB::run("INSERT IGNORE INTO email_outbox(user_id,kind,period_key,available_at,payload) VALUES(?,'security',?,UTC_TIMESTAMP(),?)",[$v['user_id'],'contact-verified:'.substr(hash('sha256',$token),0,20),json_encode_safe(['notice'=>'Email liên hệ đã được xác minh và cập nhật. Danh tính đăng nhập Google không thay đổi.'])]);});
     }
 }
+

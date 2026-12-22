@@ -11,4 +11,4 @@
 | Word chips | Hero/viewport scroll, reversible 0–1 progress | SVG connector plus small translate/rotate into a sentence | Static sentence in reduced motion, no horizontal scroll |
 | Sticky review preview | Desktop section scroll; 12px translate | CSS sticky top110px, rAF progress variable | Mobile uses normal flow; no forced pinning |
 
-No scroll hijacking. Connector/chips are bidirectional and content stays visible without JavaScript. Full shared-element word → listening → speaking → review morph is still partial; the current sticky preview is a restrained translation, not that full storyboard. Physical low-end mobile animation profiling remains open.
+No scroll hijacking. Connector/chips are bidirectional and content stays visible without JavaScript. The shared word is now one persistent DOM element across understand/listen/speak/review stages. Desktop scrolling reverses the stages, mobile has explicit controls, inactive panels are inert, and reduced motion/no-JS reveal all content. tests/motion-ui.mjs covers these paths; BFCache/pageshow/hidden-tab/resize cleanup is implemented. Physical low-end mobile animation profiling remains open.

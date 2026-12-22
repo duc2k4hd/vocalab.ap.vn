@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 const file='docs/REQUIREMENTS_MATRIX.md';const original=fs.readFileSync(file,'utf8').split(/\r?\n/);let count=0;const totals={};
-const evidence={1:'browser.mjs; security.mjs; source review',2:'IMPLEMENTATION_PLAN; PROGRESS; TEST_REPORT',3:'DESIGN_REFERENCES; reference screenshots',4:'composer checks; migrations; security.mjs',5:'domain.php; import-pipeline.php; dictionary-audit.json',6:'DATA_AUDIT; credits; export.mjs',7:'domain.php; import-pipeline.php; report-snapshot.json',8:'curriculum-path.php; learning-extended.php',9:'domain.php; race.mjs; learning-extended.php',10:'domain.php; browser.mjs; live callback pending',11:'browser.mjs; learning-extended.php',12:'advanced-ui.mjs; tour screenshot',13:'browser.mjs; security.mjs',14:'browser.mjs; Learning::dashboard review',15:'curriculum-path.php; domain.php; advanced-ui.mjs',16:'advanced-ui.mjs; source review',17:'browser.mjs; learning-extended.php; load.mjs',18:'providers.php; media.ts review; Azure live pending',19:'providers.php; advanced-ui.mjs; physical device pending',20:'providers.php; AI.php/AIStream.php review; live pending',21:'providers.php; domain.php; dry-run .eml',22:'operations-ui.mjs; export.mjs; server policy tests',23:'browser.mjs; axe; screenshots; device checks pending',24:'browser.mjs; screenshots; Lighthouse; MOTION_SPEC',25:'loader source checksum; browser.mjs; build',26:'browser.mjs SW cache/offline fallback; packs absent',27:'load-results; bundle-results; lighthouse-summary',28:'browser.mjs SSR/404; Lighthouse SEO; source review',29:'migrations; domain.php; restore-results',30:'API.md; domain.php; race.mjs; security checks',31:'security.mjs; domain.php; providers.php; restore test',32:'TEST_REPORT; provider/device gaps',33:'TEST_REPORT; screenshots; PERFORMANCE',34:'README; RUNBOOK; deploy configs; restore test',35:'IMPLEMENTATION_PLAN; REMAINING_WORK',36:'PROGRESS; TEST_REPORT; DATA_AUDIT'};
+const evidence={1:'browser.mjs; security.mjs; source review',2:'IMPLEMENTATION_PLAN; PROGRESS; TEST_REPORT',3:'DESIGN_REFERENCES; reference screenshots',4:'composer checks; migrations; security.mjs',5:'domain.php; import-pipeline.php; dictionary-audit.json',6:'DATA_AUDIT; credits; export.mjs',7:'domain.php; import-pipeline.php; report-snapshot.json',8:'curriculum-path.php; learning-extended.php',9:'domain.php; race.mjs; learning-extended.php',10:'domain.php; browser.mjs; live callback pending',11:'browser.mjs; learning-extended.php',12:'advanced-ui.mjs; tour screenshot',13:'browser.mjs; security.mjs',14:'browser.mjs; Learning::dashboard review',15:'curriculum-path.php; domain.php; advanced-ui.mjs',16:'advanced-ui.mjs; source review',17:'browser.mjs; learning-extended.php; load.mjs',18:'providers.php; media.ts review; Azure live pending',19:'providers.php; advanced-ui.mjs; physical device pending',20:'providers.php; AI.php/AIStream.php review; live pending',21:'providers.php; domain.php; dry-run .eml',22:'operations-ui.mjs; export.mjs; server policy tests',23:'browser.mjs; axe; screenshots; device checks pending',24:'browser.mjs; screenshots; Lighthouse; MOTION_SPEC',25:'loader source checksum; browser.mjs; build',26:'offline.php; offline-ui.mjs; browser.mjs',27:'load-results; bundle-results; lighthouse-summary',28:'browser.mjs SSR/404; Lighthouse SEO; source review',29:'migrations; domain.php; restore-results',30:'API.md; domain.php; race.mjs; security checks',31:'security.mjs; domain.php; providers.php; restore test',32:'TEST_REPORT; provider/device gaps',33:'TEST_REPORT; screenshots; PERFORMANCE',34:'README; RUNBOOK; deploy configs; restore test',35:'IMPLEMENTATION_PLAN; REMAINING_WORK',36:'PROGRESS; TEST_REPORT; DATA_AUDIT'};
 const defaults={
  1:['PARTIAL','Core product built; advanced curriculum and complete acceptance remain open'],
  2:['DOCUMENTED','Workspace inspection, checklist, decisions and ongoing progress recorded'],
@@ -9,25 +9,25 @@ const defaults={
  5:['VERIFIED_LOCAL','Full pinned source reconciled by counts/raw hashes; isolated pipeline tests'],
  6:['DOCUMENTED','Source licenses/attribution preserved; public credits and licensed export tested'],
  7:['PARTIAL','Every sense ranked; heuristic/reference provenance present; full licensed frequency/AI editorial pipeline acceptance pending'],
- 8:['PARTIAL','Foundation path tested; full A1–C2/specialist content not published'],
+ 8:['PARTIAL','39 published starter lessons/962 steps/130 senses; full general and specialist path tested; complete CEFR course and independent pedagogical review still pending'],
  9:['VERIFIED_LOCAL','SM-2, immutable events, limits, UTC/DST, replay/stale state and real concurrent review tested'],
  10:['LIVE_BLOCKED','SDK flow/negative callback and local identity behavior tested; positive live Google callback pending'],
  11:['VERIFIED_LOCAL','Seven-step onboarding/resume, placement and preferences exercised locally'],
  12:['PARTIAL','Interactive sandbox/persistence/no-progress tested; full keyboard/screen-reader/device coverage pending'],
  13:['VERIFIED_LOCAL','Public/SPA route, deep link, guards and ownership checks exercised locally'],
  14:['PARTIAL','Daily CTA/activity/budget behavior implemented; exhaustive backlog/day-state UI coverage pending'],
- 15:['PARTIAL','296 Foundation steps server-graded; AI free-writing live and broader editorial bank pending'],
+ 15:['PARTIAL','962 published steps executed with editorial answers; optional AI writing live and broader editorial bank pending'],
  16:['PARTIAL','Core answer/audio/save/reorder actions work; complete shortcut/haptic/hint/report interaction coverage pending'],
- 17:['PARTIAL','Full server dictionary/notebook/search/filters exercised; topic taxonomy and sense/audio mapping incomplete'],
+ 17:['PARTIAL','Full server dictionary/notebook/search/filters exercised; 13 topics and sense-level audio mapping tools tested; full corpus tagging and live audio review pending'],
  18:['LIVE_BLOCKED','Browser fallback and real Azure adapter/cache available; cloud playback/provider acceptance pending'],
  19:['PARTIAL','MediaRecorder/decoder/upload/cleanup tested with synthetic mic; live assessment and physical devices pending'],
- 20:['PARTIAL','Real adapter/SSE/quota/error contract tests; live provider and full monetary budgets/capability tools pending'],
- 21:['PARTIAL','Outbox/dedupe/unsubscribe/dry-run/suppression tested; real SMTP and full template/provider tooling pending'],
- 22:['PARTIAL','Operational modules/core policies/draft/export exercised; advanced admin controls incomplete'],
+ 20:['PARTIAL','Real adapter/SSE/quota/error contract tests; monetary budget/races/per-model capability probes/idempotent paid requests tested; live provider pending'],
+ 21:['PARTIAL','Outbox/dedupe/unsubscribe/dry-run/suppression tested; seven templates/sender/preview/security/support/retry controls tested; live SMTP delivery/DNS pending'],
+ 22:['PARTIAL','Visual clone/editor/topic/runtime/AI/mail/audio controls implemented and scoped tests recorded; complete operator and live acceptance pending'],
  23:['PARTIAL','Responsive screenshots/axe tested; complete state catalog and manual WCAG/device acceptance pending'],
- 24:['PARTIAL','SSR/demo/connector/chips implemented; full storyboard morph and low-end phone profiling pending'],
+ 24:['PARTIAL','SSR/shared word four-stage storyboard/reverse scroll/mobile/reduced-motion/no-JS tested; low-end physical phone profiling pending'],
  25:['VERIFIED_LOCAL','Original SVG found/validated; shared delayed reduced-motion loader built and rendered'],
- 26:['PARTIAL','Static-only SW/offline fallback/update UI; opt-in lesson packs and offline answer sync absent'],
+ 26:['PARTIAL','Opt-in packs/TTL/20MB/owner purge/exact sync/409 conflict tested in actual offline browser; physical-device/PWA update acceptance pending'],
  27:['VERIFIED_LOCAL','Local load/bundle/Lighthouse results recorded with environment and limits'],
  28:['VERIFIED_LOCAL','Public SSR/404/metadata/sitemap and local Lighthouse SEO checked'],
  29:['VERIFIED_LOCAL','Versioned FKs/uniques/transactions/privacy deletion and isolated restore checked'],
@@ -41,11 +41,11 @@ const defaults={
 };
 const lines=original.filter(l=>/^\| \d+\.\d+ \|/.test(l)).map(line=>{
  const fields=line.split(' | ');const id=fields[0].slice(2),section=Number(id.split('.')[0]),text=fields[1];let [status,detail]=defaults[section];
- if(/gói.*offline|Offline bundle|answer events.*offline|offline queue/i.test(text)){status='NOT_COMPLETE';detail='Only static offline fallback exists; lesson packs/offline answer sync not implemented';}
- else if(/shared-element|word card chuyển trạng thái|quỹ đạo SVG|chuyển bố cục dọc/i.test(text)){status='PARTIAL';detail='Connector/chips/sticky translation present; full morph choreography not implemented';}
+ if(/gói.*offline|Offline bundle|answer events.*offline|offline queue/i.test(text)){status='VERIFIED_LOCAL';detail='Explicit pack download, disconnected F5/audio, answer queue, server sync, cross-tab/device conflict, expiry/export and account purge tested; no offline official score';}
+ else if(/shared-element|word card chuyển trạng thái|quỹ đạo SVG|chuyển bố cục dọc/i.test(text)){status='PARTIAL';detail='Shared word storyboard, mobile controls, reverse scroll and reduced-motion/no-JS tested; physical-phone motion profiling pending';}
  else if(/tần suất.*spoken|phân biệt spoken|tần suất sử dụng từ một nguồn/i.test(text)){status='NOT_COMPLETE';detail='No licensed spoken/written frequency dataset imported';}
- else if(/minimal pairs|hướng dẫn môi\/lưỡi/i.test(text)){status='NOT_COMPLETE';detail='No complete independently reviewed minimal-pairs/articulation bank';}
- else if(/topic|chủ đề/.test(text)&&[7,17].includes(section)){status='PARTIAL';detail='Core search/ranking works; full topic taxonomy/filter not implemented';}
+ else if(/minimal pairs|hướng dẫn môi\/lưỡi/i.test(text)){status='NOT_COMPLETE';detail='Four initial articulation/minimal-pair exercises with recording/replay and context handoff tested; independent expert review and complete phonetics course pending';}
+ else if(/topic|chủ đề/.test(text)&&[7,17].includes(section)){status='PARTIAL';detail='13 curated topics/130 mapped senses, manual review persistence, exact dictionary filter and sense links tested; full-corpus tagging pending';}
  else if(/iOS keyboard|bàn phím ảo|iPhone thật|điện thoại.*thật|Safari\/iOS/.test(text)){status='DEVICE_UNVERIFIED';detail='Desktop emulation/synthetic mic only; physical phone acceptance not run';}
  else if(section===5&&/Phân biệt headword/.test(text)){status='PARTIAL';detail='Source/POS-driven kind labels retained; not all lexical categories independently verified';}
  else if([7,8].includes(section)&&/stable ID|cefr_level.*nullable|Không.*C2|toàn bộ dữ liệu có trạng thái|Không.*CEFR giả/i.test(text)){status='VERIFIED_LOCAL';detail='Null sense CEFR and full deterministic rank coverage verified in domain/import tests';}

@@ -50,3 +50,28 @@ Progress also returns archived_lessons/archived_cards; historical source/lesson 
 Admin requires server policy for each call. Learner denied; editor can content, support can reports, admin can secrets/users/system. Endpoints: GET overview/users/dictionary/classification/curriculum/imports/ai/audio/mail/generation/reports/audit/settings/exports. PATCH users/{id}, classification, curriculum/{id}, imports, reports/{id}; POST overrides, ai, ai/test, mail, mail/test, audio, generation, generation/{id}/publish or retry, settings, exports. GET curriculum/{id}/preview is editorial-only and includes answer keys; never exposed as a learner question payload. Export download includes attribution and no personal notes.
 
 Example answer: `{"event_id":"generated-uuid","state_version":0,"item_id":42,"answer":"hello","latency_ms":3000}`. Official result/interval/streak comes from server. On 409 reload session/card and display the conflict; do not silently submit a second event against changed state. On 401 sign in again and reopen the stored lesson; no auth token in localStorage. Aborted dictionary requests do not show error toasts and cannot replace newer results.
+
+Continuation endpoints (same session auth/CSRF/error envelope):
+
+| Endpoint | Contract |
+|---|---|
+| GET /specialist | Independent published specialist branches with prerequisites; never added to general path progress |
+| GET/POST /offline/packs | Explicit consent=true + lesson_id; max3 active packs,7-day server lease; snapshot excludes answer keys |
+| POST /offline/packs/{uuid}/sync | Ordered events with sequence,event_id,item_id,answer; returns confirmed prefix/session and explicit blocked conflict; exact replay uses original UUID/version |
+| DELETE /offline/packs/{uuid} | Revoke owned lease; client deletion also removes IndexedDB/audio |
+| POST /tutor, /tutor/stream, /writing-feedback | event_id UUID required; same user/event/input replays completed response without another paid call; changed input409; running/uncertain409; failed call replays its error. Deleted history leaves410 tombstones. A new UUID explicitly creates a new paid attempt. Responses kept7days, account deletion cascades. SSE replay emits completed text as one delta then done. |
+| GET /admin/topics; POST /admin/topics; POST /admin/sense-topics | Content policy; source+sense+topic_ids; manual clear remains cleared on seed rerun |
+| GET /admin/senses/{id} | Content policy, optional source_id; source word/POS/meaning/context for visual editor |
+| POST /admin/ai/probe | Separate secrets permission; capability+model; actual chat/stream/JSON/embedding request, bounded quota; no audio inferred |
+| POST /admin/ai/reprice | secrets; confirm=false dry-run, true apply known model prices to unpriced ledger; explicit conservative estimate for unknown usage |
+| GET/POST /admin/runtime | System policy; bounded defaults, boolean AI/Speech/offline flags,1–24h audio retention, system TTS request/character caps |
+| GET/POST /admin/audio/mapping | Content policy; GET sense_id/source_id. POST source_id,sense_id,accent,voice,spoken_text,ipa,review_note,approved boolean. Forced IPA only for exact source headword. |
+| POST /admin/audio/prewarm | secrets; approved source+sense+accent; deduped version/day job, actual synthesis through bounded TTS cache |
+| POST /sense-audio | Authenticated user; source_id+sense_id; accent from preferences; only approved mapping, no generic audio substitution |
+| GET /admin/mail/templates; POST /admin/mail/templates/{kind} | secrets; seven purpose-scoped templates, required verification/unsubscribe variables, subject/header protections |
+| POST /admin/mail/preview | secrets; kind+subject+body, escaped HTML/plain text, no email/token generated |
+| POST /admin/mail/test | secrets; explicit recipient; live_enabled returned honestly; never claims delivery |
+| POST /admin/mail/{id}/retry | secrets; failed/uncertain only, max3 redrive cycles; uncertain requires provider_checked=true |
+| PATCH /admin/reports/{id} | Reports policy; status+reply, transactional notification and deduped support outbox |
+
+Role admin alone cannot access provider keys: permissions.secrets must also be true, granted by a trusted admin or the operator CLI. Runtime disabling new offline downloads leaves existing sync/deletion available. AI/Speech feature flags reject new paid work before provider contact.

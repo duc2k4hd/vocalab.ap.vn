@@ -29,7 +29,7 @@ try {
  if($path==='/login'||str_starts_with($path,'/auth/')){header('X-Robots-Tag: noindex, nofollow');header('Cache-Control: private, no-store');}
  if($path==='/auth/google'&&$method==='GET')Auth::googleStart();
  if($path==='/auth/google/callback'&&$method==='GET')Auth::googleCallback();
- if($path==='/logout'&&$method==='POST'){Auth::csrf();$_SESSION=[];session_destroy();header('Location: /');exit;}
+ if($path==='/logout'&&$method==='POST'){Auth::csrf();$u=Auth::user(false);if($u)DB::run('UPDATE offline_packs SET revoked_at=UTC_TIMESTAMP() WHERE user_id=? AND revoked_at IS NULL',[$u['id']]);$_SESSION=[];session_destroy();header('Clear-Site-Data: "storage"');header('Location: /');exit;}
  if(preg_match('#^/verify-email/([a-f0-9]{64})$#',$path,$m)){
   header('X-Robots-Tag: noindex, nofollow, noarchive');header('Cache-Control: private, no-store');
   if($method==='POST'){Operations::verifyEmail($m[1]);$pageTitle='Email liên hệ đã được xác minh';$pageBody='Email đăng nhập Google không thay đổi. Có thể kiểm tra trong Cài đặt.';}else{$pageTitle='Xác minh email liên hệ';$pageBody='Xác nhận đây là email liên hệ của bạn. Link có hiệu lực trong 24 giờ và chỉ dùng một lần.';$verifyToken=$m[1];}require ROOT.'/app/Views/page.php';exit;
@@ -41,7 +41,7 @@ try {
   require ROOT.'/app/Views/page.php';exit;
  }
  if($path==='/app'||str_starts_with($path,'/app/')||$path==='/admin'||str_starts_with($path,'/admin/')){
-  header('Cache-Control: private, no-store');header('X-Robots-Tag: noindex, nofollow');$u=Auth::user(false);if(!$u){header('Location: /login');exit;}if($u['role']==='learner'&&(Operations::setting('site')['maintenance']??false))throw new HttpError(503,'Khu vực học đang bảo trì. Tiến độ được giữ nguyên; vui lòng quay lại sau.');if(str_starts_with($path,'/admin'))Auth::authorize('view');require ROOT.'/app/Views/app.php';exit;
+  header('Cache-Control: private, no-store');header('X-Robots-Tag: noindex, nofollow');$u=Auth::user(false);if(!$u){header('Location: /login?return='.rawurlencode(Auth::returnPath($_SERVER['REQUEST_URI']??'/app')));exit;}if($u['role']==='learner'&&(Operations::setting('site')['maintenance']??false))throw new HttpError(503,'Khu vực học đang bảo trì. Tiến độ được giữ nguyên; vui lòng quay lại sau.');if(str_starts_with($path,'/admin'))Auth::authorize('view');require ROOT.'/app/Views/app.php';exit;
  }
  (new App\Controllers\PublicController())->handle($path);
 }catch(Throwable $ex){

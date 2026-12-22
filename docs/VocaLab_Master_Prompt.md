@@ -745,3 +745,10 @@ Kết thúc bàn giao:
 ---
 
 Ghi chú cho chủ dự án: API Google/9router/email/pronunciation và file loading.svg gốc là các đầu vào cấu hình của môi trường triển khai. Prompt không mặc định đã có quyền truy cập đường dẫn Windows hoặc các dịch vụ đó. Các tài liệu tham khảo được đối chiếu ngày 22/12/2026; AI triển khai cần kiểm tra phiên bản thực tế trước khi chọn thư viện hoặc endpoint.
+
+
+## Quy tắc commit (bắt buộc)
+
+- Sau mỗi lần code xong, luôn viết sẵn message commit dạng Conventional Commits `type(phạm vi): mô tả` (type: feat, fix, refactor, docs, test, chore, perf, style) và đưa vào đoạn chat.
+- Chia thay đổi thành nhiều commit theo từng tính năng/phạm vi nếu cần, kèm lệnh `git add` tương ứng.
+- TUYỆT ĐỐI không tự chạy `git commit`/`git push`; người dùng tự gửi lệnh.

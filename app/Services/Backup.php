@@ -16,7 +16,7 @@ final class Backup {
         $name='vocalab_restore_test_'.gmdate('YmdHis');if($name===env('DB_DATABASE')||!preg_match('/^vocalab_restore_test_\d{14}$/',$name))throw new \RuntimeException('Unsafe restore database name');
         DB::connection()->exec('CREATE DATABASE `'.$name.'` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci');
         try{$args=array_merge(self::args('mysql'),[$name]);$input=fopen($real,'rb');$process=new Process($args,ROOT,['MYSQL_PWD'=>env('DB_PASSWORD','')],$input,300);$process->run();fclose($input);if(!$process->isSuccessful())throw new \RuntimeException('Restore failed in isolated database');
-            $counts=[];foreach(['words','definitions','word_senses','pronunciations','users','review_events','lessons'] as $table){$restored=(int)DB::run('SELECT COUNT(*) FROM `'.$name.'`.`'.$table.'`')->fetchColumn();$source=(int)DB::run('SELECT COUNT(*) FROM `'.$table.'`')->fetchColumn();$counts[$table]=['restored'=>$restored,'current'=>$source];if($restored!==$source)throw new \RuntimeException('Count mismatch after restore: '.$table);}return ['database'=>$name,'tables'=>$counts,'restored'=>true,'isolated_database_removed'=>true];
+            $counts=[];foreach(DB::run('SHOW TABLES')->fetchAll(\PDO::FETCH_COLUMN) as $table){$restored=(int)DB::run('SELECT COUNT(*) FROM `'.$name.'`.`'.$table.'`')->fetchColumn();$source=(int)DB::run('SELECT COUNT(*) FROM `'.$table.'`')->fetchColumn();$counts[$table]=['restored'=>$restored,'current'=>$source];if($restored!==$source)throw new \RuntimeException('Count mismatch after restore: '.$table);}return ['database'=>$name,'tables'=>$counts,'restored'=>true,'isolated_database_removed'=>true];
         }finally{DB::connection()->exec('DROP DATABASE `'.$name.'`');}
     }
 }

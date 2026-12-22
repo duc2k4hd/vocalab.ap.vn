@@ -8,3 +8,9 @@
 - No fake CEFR labels. Source dictionary may be incomplete or inaccurate. Unknown sense levels remain null.
 - Google-only production login; test identities confined to CLI/test environment, never production HTTP backdoor.
 - Provider secrets via maintained Defuse library; no home-grown cryptography. Credentials never sent to client.
+
+- Continuation: offline answers never create official local mastery; original UUID/order/base version are preserved for server sync, with confirmed-prefix conflicts instead of automatic rebasing.
+- Task-level A1–C2 starter units are separate from unknown sense CEFR. Specialist branches do not change general-path denominator.
+- Paid-request UUID claims survive retries; failed/ambiguous work never auto-sends a second request. Replay results retain7days, cleared-history tombstones retain no response.
+- Provider secrets require explicit permission in addition to admin role. Existing verified same Google subject can refresh identity email, while personal name/avatar/contact data stay user-owned.
+- Sense audio mappings anchor to source+sense+accent; no guessed heteronym pronunciation or global audio reuse. Model budgets use operator-entered prices and conservative reservations distinct from actual provider usage.
