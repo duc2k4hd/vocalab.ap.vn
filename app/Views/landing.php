@@ -6,11 +6,12 @@ $wordCount = 0;
 try {
     $wordCount = (int)App\Repositories\DB::run('SELECT COUNT(*) FROM words')->fetchColumn();
     $landingTopics = App\Repositories\DB::all('SELECT slug, title, description FROM topics ORDER BY id LIMIT 10');
-    $landingLessons = App\Repositories\DB::all("SELECT id, level, unit_number, title, objective, is_checkpoint FROM lessons WHERE status='published' ORDER BY position LIMIT 12");
+    $landingLessons = App\Repositories\DB::all("SELECT id, level, unit_number, title, objective, is_checkpoint FROM lessons WHERE status='published' ORDER BY position LIMIT 10");
 } catch (Throwable) {}
-$topicTones = ['blue','amber','mint','violet','rose','cyan'];
 $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.000+';
 ?>
+<div class="lp-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+
 <header class="public-header lp-header">
   <a class="brand" href="/" aria-label="VocaLab trang chủ">voca<span>lab</span><i></i></a>
   <nav aria-label="Điều hướng chính">
@@ -29,31 +30,28 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
 
 <main id="main" class="lp-main">
   <noscript>
-    <style>.demo-options,.audio-button,#demo-next,.theme-toggle,.lp-car-btn{display:none}.lp-reveal{opacity:1!important;transform:none!important}</style>
+    <style>.demo-options,.audio-button,#demo-next,.theme-toggle,.lp-car-btn,.lp-progress{display:none}.lp-reveal{opacity:1!important;transform:none!important}</style>
     <p class="wrap small muted" style="padding-top:12px">Bạn vẫn đọc được đầy đủ nội dung và đăng nhập. Bài thử tương tác cần JavaScript.</p>
   </noscript>
 
-  <!-- 1. HERO (Travel Bee / Wanderly bright blue + warm amber accent + interactive collage) -->
-  <section class="lp-hero">
+  <!-- 1. HERO: Clean White + Single Blue + Minimal Amber Accent -->
+  <section class="lp-hero" data-scroll-hero>
     <div class="lp-hero-bg" aria-hidden="true"></div>
     <div class="wrap lp-hero-grid">
       <div class="lp-hero-copy">
-        <span class="lp-badge">
-          <span class="lp-badge-dot"></span>
-          Nền tảng học từ vựng tiếng Anh cho người Việt
+        <span class="lp-eyebrow-pill">
+          <span class="lp-dot-amber"></span>
+          Học từ vựng tiếng Anh cho người Việt
         </span>
 
         <h1>
           Học từ vựng<br>
           <span class="lp-blue">dễ nhớ hơn</span><br>
           mỗi ngày.
-          <svg class="lp-underline" viewBox="0 0 260 18" aria-hidden="true">
-            <path d="M4 13C62 4 176 2 256 12" pathLength="1"/>
-          </svg>
         </h1>
 
         <p class="lp-lead">
-          Hiểu đúng <strong>một nghĩa trong ngữ cảnh</strong>, nghe mẫu, tập nói và ôn lại đúng lúc bằng SM-2. Không nhồi nhét, không đoán mò.
+          Hiểu đúng <strong>một nghĩa trong ngữ cảnh</strong>, nghe mẫu, tập nói và ôn lại đúng lúc bằng SM-2. Tối giản, rõ ràng, không nhồi nhét.
         </p>
 
         <div class="hero-actions">
@@ -61,31 +59,18 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
           <a class="text-link" href="#try">Thử một bài học <span aria-hidden="true">↓</span></a>
         </div>
 
-        <svg class="lp-doodle-arrow" viewBox="0 0 92 54" aria-hidden="true">
-          <path d="M6 10c26-6 36 14 26 24-9 9-18-5-7-14 14-12 42 4 58 22" pathLength="1"/>
-          <path d="M74 44l10 1-2-10" pathLength="1"/>
-        </svg>
+        <div class="lp-hero-meta">
+          <span><strong><?=e($wordLabel)?></strong> mục từ Anh–Việt</span>
+          <i aria-hidden="true"></i>
+          <span><strong>39</strong> bài học lộ trình</span>
+          <i aria-hidden="true"></i>
+          <span>Lịch ôn <strong>SM-2</strong></span>
+        </div>
       </div>
 
-      <!-- Asymmetric Floating Collage + Interactive Mini Lesson -->
-      <div class="lp-collage" id="try" data-parallax-group>
-        <div class="lp-float-chip chip-a" data-depth="0.18">
-          <span class="lp-chip-dot amber"></span>
-          <div>
-            <strong>SM-2</strong>
-            <span>Ôn đúng lúc nhớ</span>
-          </div>
-        </div>
-
-        <div class="lp-float-chip chip-b" data-depth="-0.14">
-          <span class="lp-chip-dot blue"></span>
-          <div>
-            <strong><?=e($wordLabel)?></strong>
-            <span>Mục từ Anh–Việt</span>
-          </div>
-        </div>
-
-        <div class="hero-preview lp-demo-card" data-depth="0.06">
+      <!-- Interactive Demo Card with clean scroll perspective -->
+      <div class="lp-stage" id="try">
+        <div class="hero-preview lp-demo-card" data-hero-card>
           <div class="preview-top">
             <span class="eyebrow">BÀI HỌC THỬ · TƯƠNG TÁC</span>
             <span class="small muted" id="demo-step">01 / 03</span>
@@ -114,7 +99,7 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
       </div>
     </div>
 
-    <!-- Floating Quick-Start / Dictionary Bar (like Wanderly / Travelora search bar) -->
+    <!-- Floating Quick Dictionary Bar -->
     <div class="wrap lp-float-bar-wrap">
       <form class="lp-float-bar" action="/app/dictionary" method="get" role="search" aria-label="Tra nhanh từ điển VocaLab">
         <div class="lp-fb-field">
@@ -123,12 +108,12 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
         </div>
         <div class="lp-fb-divider" aria-hidden="true"></div>
         <div class="lp-fb-field lp-fb-narrow">
-          <span class="lp-fb-lbl">Mục tiêu</span>
+          <span class="lp-fb-lbl">Lộ trình</span>
           <span class="lp-fb-static">Foundation → C2</span>
         </div>
         <div class="lp-fb-divider" aria-hidden="true"></div>
         <div class="lp-fb-field lp-fb-narrow">
-          <span class="lp-fb-lbl">Lịch ôn</span>
+          <span class="lp-fb-lbl">Ôn tập</span>
           <span class="lp-fb-static">SM-2 tự động</span>
         </div>
         <button type="submit" class="button primary lp-fb-submit">Tìm &amp; học →</button>
@@ -136,103 +121,109 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
     </div>
   </section>
 
-  <!-- 2. 4 Trust / Value Strip -->
+  <!-- 2. Monochrome Value Strip -->
   <section class="wrap lp-trust lp-reveal">
     <div class="lp-trust-item">
-      <span class="lp-trust-ico blue">Aa</span>
-      <div><strong><?=e($wordLabel)?> mục từ</strong><span>Từ điển Anh–Việt &amp; IPA đầy đủ</span></div>
+      <span class="lp-trust-ico">Aa</span>
+      <div><strong><?=e($wordLabel)?> mục từ</strong><span>Từ điển Anh–Việt &amp; IPA</span></div>
     </div>
     <div class="lp-trust-item">
-      <span class="lp-trust-ico amber">↻</span>
-      <div><strong>Ôn tập SM-2</strong><span>Tách lịch cho nghe, nhớ &amp; nhận diện</span></div>
+      <span class="lp-trust-ico">↻</span>
+      <div><strong>Ôn tập SM-2</strong><span>Lịch riêng từng kỹ năng</span></div>
     </div>
     <div class="lp-trust-item">
-      <span class="lp-trust-ico mint">♪</span>
-      <div><strong>Nghe &amp; tập nói</strong><span>Ghi âm và nghe lại theo nhịp riêng</span></div>
+      <span class="lp-trust-ico">♪</span>
+      <div><strong>Nghe &amp; tập nói</strong><span>Ghi âm, nghe lại trực tiếp</span></div>
     </div>
     <div class="lp-trust-item">
-      <span class="lp-trust-ico violet">PWA</span>
-      <div><strong>Học mọi thiết bị</strong><span>Cài lên màn hình chính, có gói offline</span></div>
+      <span class="lp-trust-ico">PWA</span>
+      <div><strong>Học mọi thiết bị</strong><span>Có gói ngoại tuyến opt-in</span></div>
     </div>
   </section>
 
-  <!-- 3. Oval Categories (Travel Bee style, real topics from DB) -->
+  <!-- 3. Scroll-Linked Horizontal Topics Marquee (single clean row, monochrome + blue hover) -->
   <?php if ($landingTopics): ?>
-  <section id="topics" class="wrap lp-section lp-reveal">
-    <div class="lp-sec-head">
+  <section id="topics" class="lp-topics-band lp-reveal">
+    <div class="wrap lp-sec-head">
       <div>
-        <h2>Chủ đề <span class="lp-amber-line">từ vựng</span></h2>
-        <p class="muted">Chọn chủ đề gần với cuộc sống và công việc để bắt đầu nhanh.</p>
+        <p class="eyebrow">CHỦ ĐỀ TỪ VỰNG</p>
+        <h2>Chọn ngữ cảnh gần với bạn.</h2>
       </div>
-      <a class="button compact" href="/app/dictionary">Khám phá từ điển →</a>
+      <a class="button compact" href="/app/dictionary">Mở từ điển →</a>
     </div>
-    <div class="lp-ovals">
-      <?php foreach ($landingTopics as $i => $t): $tone = $topicTones[$i % count($topicTones)]; ?>
-      <a class="lp-oval tone-<?=$tone?>" href="/app/dictionary?topic=<?=rawurlencode($t['slug'])?>">
-        <span class="lp-oval-frame">
-          <span class="lp-oval-num"><?=sprintf('%02d', $i + 1)?></span>
-          <strong class="lp-oval-title"><?=e($t['title'])?></strong>
-        </span>
-        <span class="lp-oval-lbl"><?=e($t['title'])?></span>
-      </a>
-      <?php endforeach; ?>
+    <div class="lp-marquee-wrap" data-scroll-shift>
+      <div class="lp-marquee-track">
+        <?php foreach ($landingTopics as $i => $t): ?>
+        <a class="lp-topic-pill" href="/app/dictionary?topic=<?=rawurlencode($t['slug'])?>">
+          <span class="lp-tp-num"><?=sprintf('%02d', $i + 1)?></span>
+          <div>
+            <strong><?=e($t['title'])?></strong>
+            <span><?=e($t['description'] ?: 'Chủ đề chọn lọc')?></span>
+          </div>
+          <span class="lp-tp-arrow" aria-hidden="true">↗</span>
+        </a>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
   <?php endif; ?>
 
-  <!-- 4. Popular Lessons Carousel (real published lessons from DB) -->
+  <!-- 4. Minimalist Featured Lessons Carousel (no rainbow headers, subtle 3D tilt) -->
   <section id="path" class="lp-band">
     <div class="wrap lp-reveal">
       <div class="lp-sec-head">
         <div>
-          <h2>Lộ trình <span class="lp-amber-line">nổi bật</span></h2>
-          <p class="muted">Bắt đầu từ Foundation, tiến dần theo khung tham khảo A1–C2.</p>
+          <p class="eyebrow">LỘ TRÌNH HỌC</p>
+          <h2>Bắt đầu vừa sức. <span class="lp-blue">Tiến xa có nền tảng.</span></h2>
         </div>
         <div class="lp-car-controls">
           <button type="button" class="lp-car-btn" data-carousel-prev aria-label="Bài trước">←</button>
-          <button type="button" class="lp-car-btn primary" data-carousel-next aria-label="Bài tiếp">→</button>
+          <button type="button" class="lp-car-btn" data-carousel-next aria-label="Bài tiếp">→</button>
         </div>
       </div>
 
       <div class="lp-carousel" data-carousel>
-        <?php foreach ($landingLessons as $i => $l): $tone = $topicTones[$i % count($topicTones)]; ?>
-        <article class="lp-lesson-card">
-          <div class="lp-lc-top tone-<?=$tone?>">
+        <?php foreach ($landingLessons as $i => $l): ?>
+        <article class="lp-lesson-card" data-tilt>
+          <div class="lp-lc-head">
             <span class="lp-lc-level"><?=e($l['level'])?></span>
             <span class="lp-lc-unit">Unit <?=(int)$l['unit_number']?></span>
           </div>
-          <div class="lp-lc-body">
-            <h3><?=e($l['title'])?></h3>
-            <p><?=e($l['objective'])?></p>
-            <div class="lp-lc-foot">
-              <span class="small muted"><?=$l['is_checkpoint']?'Checkpoint':'Bài học ngắn'?></span>
-              <a class="button compact" href="/app/lesson/<?=(int)$l['id']?>">Học ngay →</a>
-            </div>
+          <h3><?=e($l['title'])?></h3>
+          <p><?=e($l['objective'])?></p>
+          <div class="lp-lc-foot">
+            <span class="lp-lc-tag"><?=$l['is_checkpoint']?'Checkpoint':'Bài học'?></span>
+            <a href="/app/lesson/<?=(int)$l['id']?>">Học ngay →</a>
           </div>
         </article>
         <?php endforeach; ?>
       </div>
 
-      <div style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
-        <div class="level-line" style="margin:0;flex:1;min-width:260px">
-          <span class="current">Foundation<small>Đang mở</small></span>
-          <span>A1 — A2<small>Tham khảo</small></span>
-          <span>B1 — B2<small>Tham khảo</small></span>
-          <span>C1 — C2<small>Tham khảo</small></span>
+      <div class="lp-levels-row">
+        <div class="level-line">
+          <span class="current">Foundation<small>Đang có bài học</small></span>
+          <span>A1 — A2<small>Mục tiêu tham khảo</small></span>
+          <span>B1 — B2<small>Mục tiêu tham khảo</small></span>
+          <span>C1 — C2<small>Mục tiêu tham khảo</small></span>
         </div>
-        <a class="text-link" href="/learning-method">Đọc về phương pháp học →</a>
+        <a class="text-link" href="/learning-method">Đọc phương pháp →</a>
       </div>
     </div>
   </section>
 
-  <!-- 5. 2-Column Interactive Method + Journey (Travel Bee Book Car / Hotel split) -->
-  <section id="method" class="method wrap lp-reveal">
-    <div class="section-heading">
-      <p class="eyebrow">CÁCH HỌC · TỪ ĐẦU ĐẾN TỰ TIN</p>
+  <!-- 5. Sticky Scroll Choreography Method -->
+  <section id="method" class="method wrap lp-sticky-method">
+    <div class="section-heading lp-sticky-col">
+      <p class="eyebrow">CÁCH HỌC</p>
       <h2>Từ lần đầu gặp,<br>đến lúc <span class="lp-blue">tự nói thành câu.</span></h2>
-      <p class="muted">Mỗi bước có đúng một việc cần làm. Bạn không phải tự đoán hôm nay nên học gì.</p>
-      <a class="button primary" href="/auth/google" style="margin-top:10px">Tạo lộ trình của bạn →</a>
+      <p class="muted">Mỗi bước có đúng một việc cần làm. Cuộn xuống để xem toàn bộ vòng học của bạn.</p>
+      <div class="lp-step-meter" aria-hidden="true">
+        <span data-step-meter></span>
+      </div>
+      <p class="small muted" data-step-caption>Bước 01 / 05</p>
+      <a class="button primary" href="/auth/google" style="margin-top:8px">Tạo lộ trình của bạn →</a>
     </div>
+
     <div class="journey" aria-label="Các bước học">
       <svg class="journey-line" viewBox="0 0 12 600" preserveAspectRatio="none" aria-hidden="true"><path d="M6 0 L6 600" pathLength="1"/></svg>
       <?php foreach([
@@ -250,23 +241,24 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
     </div>
   </section>
 
-  <!-- 6. Word Orbit + 4-stage Shared-Word Story -->
+  <!-- 6. Kinetic Word Orbit -->
   <div class="word-orbit wrap" aria-label="Từng từ nối thành câu: I learn a little every day">
     <svg viewBox="0 0 600 65" aria-hidden="true"><path d="M10 50C130 5 200 60 300 30S450 55 590 15" pathLength="1"/></svg>
     <span>I</span><span>learn</span><span>a little</span><span>every day.</span>
   </div>
 
+  <!-- 7. Scroll-Driven 4-Stage Shared-Word Story -->
   <section class="wrap recall-section lp-reveal">
     <div class="section-heading">
       <p class="eyebrow">ÔN ĐÚNG LÚC · SM-2</p>
       <h2>Học ít một.<br><span class="lp-amber-line">Ghi nhớ dài hơn.</span></h2>
-      <p class="muted">Sau khi thử nhớ và xem đáp án, tự đánh giá mức nhớ. SM-2 đưa từ khó trở lại sớm hơn và giữ riêng lịch ôn từng kỹ năng.</p>
+      <p class="muted">Cuộn hoặc bấm từng bước để xem một từ đi từ lúc mới gặp đến khi tự tin dùng lại.</p>
       <a class="text-link" href="/how-it-works">Xem một ngày học diễn ra thế nào →</a>
     </div>
     <?php require __DIR__.'/story.php'; ?>
   </section>
 
-  <!-- 7. FAQ -->
+  <!-- 8. FAQ -->
   <section id="questions" class="wrap faq lp-reveal">
     <p class="eyebrow">CÂU HỎI THƯỜNG GẶP</p>
     <h2>Bắt đầu nhẹ nhàng.</h2>
@@ -282,8 +274,8 @@ $wordLabel = $wordCount > 0 ? number_format($wordCount, 0, ',', '.').'+' : '106.
     <?php endforeach; ?>
   </section>
 
-  <!-- 8. Blue Gradient CTA Banner -->
-  <section class="wrap lp-reveal" style="padding-bottom:64px">
+  <!-- 9. Minimal Clean CTA -->
+  <section class="wrap lp-reveal" style="padding-bottom:72px">
     <div class="lp-cta-banner">
       <div>
         <span class="lp-banner-eyebrow">BẮT ĐẦU TỪ HÔM NAY</span>

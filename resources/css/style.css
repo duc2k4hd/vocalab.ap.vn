@@ -533,3 +533,65 @@
   .lp-footer-grid{grid-template-columns:1fr}
   .lp-ovals{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 }
+
+
+/* === Landing Page V2: Restrained Monochrome + Single Blue + Minimal Amber + Advanced Scroll Motion === */
+.lp-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none;background:transparent}
+.lp-progress span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2563eb 0%,#f59e0b 100%);transform-origin:left center;transform:scaleX(0)}
+
+.lp-eyebrow-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;border:1px solid var(--lp-line);background:var(--lp-card);color:var(--lp-muted);font-size:12px;font-weight:600;margin-bottom:20px}
+.lp-dot-amber{width:7px;height:7px;border-radius:50%;background:var(--lp-amber)}
+.lp-hero-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;font-size:13px;color:var(--lp-muted)}
+.lp-hero-meta strong{color:var(--lp-ink);font-weight:700}
+.lp-hero-meta i{width:4px;height:4px;border-radius:50%;background:var(--lp-line)}
+
+.lp-stage{perspective:1200px}
+.lp-demo-card{transform:translate3d(0,calc(var(--hp,0) * -28px),0) rotateX(calc(var(--hp,0) * 5deg)) scale(calc(1 - var(--hp,0) * 0.04))!important;transform-origin:center top;will-change:transform}
+.lp-trust-ico{background:var(--lp-blue-soft)!important;color:var(--lp-blue)!important;border:1px solid var(--lp-line)}
+
+/* Scroll-linked single-row topics strip */
+.lp-topics-band{padding:48px 0;overflow:hidden;border-top:1px solid var(--lp-line)}
+.lp-marquee-wrap{width:100%;overflow:hidden;padding:8px 40px 14px}
+.lp-marquee-track{display:flex;gap:14px;width:max-content;will-change:transform;transition:transform .08s linear}
+.lp-topic-pill{display:flex;align-items:center;gap:14px;min-width:250px;max-width:300px;padding:16px 18px;border-radius:16px;background:var(--lp-card);border:1px solid var(--lp-line);transition:border-color .18s,box-shadow .18s,transform .18s}
+.lp-topic-pill:hover{border-color:var(--lp-blue);box-shadow:0 14px 28px -18px rgba(37,99,235,.28);transform:translateY(-2px)}
+.lp-tp-num{width:34px;height:34px;border-radius:10px;background:var(--lp-blue-soft);color:var(--lp-blue);display:grid;place-items:center;font-size:12px;font-weight:700;flex-shrink:0}
+.lp-topic-pill strong{display:block;font-size:14px;color:var(--lp-ink);line-height:1.3}
+.lp-topic-pill div span{display:block;font-size:11.5px;color:var(--lp-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.lp-tp-arrow{margin-left:auto;color:var(--lp-muted);font-size:14px}
+
+/* Minimalist lesson cards (no rainbow headers) */
+.lp-lesson-card{padding:20px;gap:10px;border-radius:18px;transition:transform .16s ease-out,border-color .18s,box-shadow .18s;will-change:transform}
+.lp-lesson-card:hover{border-color:var(--lp-blue);box-shadow:0 20px 38px -22px rgba(37,99,235,.26)}
+.lp-lc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lp-lc-level{background:var(--lp-blue-soft);color:var(--lp-blue);font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px}
+.lp-lc-unit{font-size:12px;color:var(--lp-muted);font-weight:600}
+.lp-lesson-card h3{font-size:16px;margin:6px 0 0;color:var(--lp-ink);line-height:1.35}
+.lp-lesson-card p{font-size:13px;color:var(--lp-muted);margin:0;flex:1}
+.lp-lc-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;margin-top:6px;border-top:1px solid var(--lp-line);font-size:13px;font-weight:600}
+.lp-lc-tag{font-size:11.5px;color:var(--lp-muted);font-weight:500}
+.lp-lc-foot a{color:var(--lp-blue)}
+.lp-levels-row{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px}
+.lp-levels-row .level-line{margin:0;flex:1;min-width:260px}
+
+/* Sticky Method Choreography */
+.lp-sticky-method{align-items:start}
+@media(min-width:900px){
+  .lp-sticky-col{position:sticky;top:112px}
+}
+.lp-step-meter{height:3px;width:160px;background:var(--lp-line);border-radius:999px;overflow:hidden;margin:20px 0 8px}
+.lp-step-meter span{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2563eb,#f59e0b);transform-origin:left center;transform:scaleX(0)}
+.lp-step-card{opacity:.55;transform:scale(.98);transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
+.lp-step-card.in-view{opacity:.9;transform:scale(1)}
+.lp-step-card.is-current{opacity:1;border-color:var(--lp-blue);box-shadow:0 16px 34px -22px rgba(37,99,235,.32);transform:scale(1.015)}
+.lp-step-card.is-current .step-number{background:var(--lp-blue);border-color:var(--lp-blue);color:#fff}
+
+@media(prefers-reduced-motion:reduce){
+  .lp-progress,.lp-marquee-track{transform:none!important}
+  .lp-demo-card{transform:none!important}
+  .lp-step-card{opacity:1!important;transform:none!important}
+}
+@media(max-width:767px){
+  .lp-marquee-wrap{overflow-x:auto;padding:8px 20px 14px;-webkit-overflow-scrolling:touch}
+  .lp-marquee-track{transform:none!important}
+}
