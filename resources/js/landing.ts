@@ -31,3 +31,56 @@ addEventListener('pageshow',()=>{addEventListener('scroll',onScroll,{passive:tru
 document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;stopAudio();}else onScroll();});
 reduced.addEventListener('change',()=>{storyStage=-1;selectStory(0);onScroll();});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+// --- Landing page enhancements: reveal, parallax collage & carousel ---
+if (!reduced.matches) {
+  const revealEls = document.querySelectorAll<HTMLElement>('.lp-reveal');
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Smooth mouse parallax for hero floating collage
+  const group = document.querySelector<HTMLElement>('[data-parallax-group]');
+  if (group && matchMedia('(pointer: fine)').matches) {
+    const items = [...group.querySelectorAll<HTMLElement>('[data-depth]')];
+    group.addEventListener('pointermove', (e) => {
+      const r = group.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      for (const el of items) {
+        const d = Number(el.dataset.depth || 0.1);
+        el.style.setProperty('--px', `${(dx * d * 42).toFixed(1)}px`);
+        el.style.setProperty('--py', `${(dy * d * 34).toFixed(1)}px`);
+      }
+    }, { passive: true });
+    group.addEventListener('pointerleave', () => {
+      for (const el of items) {
+        el.style.setProperty('--px', '0px');
+        el.style.setProperty('--py', '0px');
+      }
+    });
+  }
+} else {
+  document.querySelectorAll<HTMLElement>('.lp-reveal').forEach(el => el.classList.add('is-visible'));
+}
+
+// Carousel controls for featured lessons
+const car = document.querySelector<HTMLElement>('[data-carousel]');
+if (car) {
+  document.querySelector('[data-carousel-prev]')?.addEventListener('click', () => {
+    car.scrollBy({ left: -320, behavior: reduced.matches ? 'auto' : 'smooth' });
+  });
+  document.querySelector('[data-carousel-next]')?.addEventListener('click', () => {
+    car.scrollBy({ left: 320, behavior: reduced.matches ? 'auto' : 'smooth' });
+  });
+}
